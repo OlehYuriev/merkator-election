@@ -1,0 +1,102 @@
+.button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: opacity 0.3s ease;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  opacity: 1;
+}
+.button:disabled,
+.button:hover {
+  opacity: 0.8;
+}
+
+.button:disabled {
+  cursor: default;
+}
+.default {
+  background: #eeeeee;
+  color: #111827;
+}
+
+.primary {
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+}
+
+.dark {
+  background: #111827;
+  color: #ffffff;
+}
+
+.dark:hover {
+  background: #374151;
+}
+.icon {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.confirm,
+.cancel {
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.confirm {
+  border: 1px solid #16a34a;
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.confirm:hover {
+  background: #16a34a;
+}
+
+.cancel {
+  border: 1px solid #dc2626;
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.cancel:hover {
+  background: #dc2626;
+}
+.confirm:disabled,
+.cancel:disabled {
+  background: #fee2e2;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.text {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  line-height: inherit;
+}
+
+.text:disabled {
+  cursor: default;
+}
+
+.hidden {
+  opacity: 0;
+}
