@@ -4,6 +4,9 @@ import { Spinner } from "../Spinner";
 
 import styles from "./Button.module.css";
 
+import sizesStyle from "@/styles/sizes.module.css";
+import type { Size } from "@/types/ui";
+
 type ButtonVariant =
   | "default"
   | "primary"
@@ -16,6 +19,7 @@ type ButtonVariant =
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   loading?: boolean;
+  size?: Size;
 };
 
 export function Button({
@@ -24,13 +28,14 @@ export function Button({
   loading = false,
   disabled,
   children,
+  size = "sm",
   ...props
 }: ButtonProps) {
   return (
     <button
       {...props}
       disabled={disabled || loading}
-      className={`${styles.button} ${styles[variant]} ${className}`}
+      className={`${styles.button} ${styles[variant]} ${className} ${sizesStyle[size]}`}
     >
       {loading && <Spinner />}
       <span className={loading ? styles.hidden : ""}>{children}</span>

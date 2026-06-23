@@ -1,7 +1,5 @@
+import MapContainer from "@/components/Map/MapContainer";
+
 export default function MapPage() {
-  return (
-    <div>
-      <h1>Map</h1>
-    </div>
-  );
+  return <MapContainer />;
 }

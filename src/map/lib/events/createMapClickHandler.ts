@@ -1,0 +1,133 @@
+import type { MapMouseEvent, Map } from "maplibre-gl";
+
+import { lngLatToTile } from "../geo";
+import {
+  getBuildingFeatureAtPoint,
+  getCellTowerFeatureAtPoint,
+  getRoadFeatureAtPoint,
+  getSensorFeatureAtPoint,
+} from "../query";
+import { getFeatureIdentifier } from "../features";
+import {
+  highlightBuilding,
+  highlightCellTower,
+  highlightRoad,
+  highlightSensor,
+} from "../highlight";
+
+import type { SelectedFeature } from "@/types/geometry";
+import type {
+  HighlightDeps,
+  HighlightDepsWithFilter,
+} from "@/map/types/HighlightDeps";
+import { SENSORS_SOURCE_ID } from "@/map/config";
+
+type Dependencies = HighlightDeps &
+  HighlightDepsWithFilter & {
+    map: Map;
+
+    onFeatureClickRef: React.MutableRefObject<
+      ((feature: SelectedFeature | null) => void) | null
+    >;
+    clearSelectedFeature: () => void;
+  };
+
+export function createMapClickHandler(deps: Dependencies) {
+  const {
+    map,
+    selectedCellTowerFeatureRef,
+    selectedBuildingOsmIdRef,
+    selectedRoadFeatureRef,
+    onFeatureClickRef,
+    clearSelectedFeature,
+    filtersRef,
+  } = deps;
+
+  return (event: MapMouseEvent) => {
+    const tile = lngLatToTile(event.lngLat, map.getZoom());
+    const cellTowerFeature = getCellTowerFeatureAtPoint(map, event.point);
+
+    if (cellTowerFeature) {
+      highlightCellTower({
+        feature: cellTowerFeature,
+        map,
+        selectedCellTowerFeatureRef,
+        selectedBuildingOsmIdRef,
+        selectedRoadFeatureRef,
+      });
+
+      onFeatureClickRef.current?.({
+        type: "cellTower",
+        id: getFeatureIdentifier(cellTowerFeature),
+        feature: cellTowerFeature,
+        tile,
+      });
+
+      return;
+    }
+    const sensorFeature = getSensorFeatureAtPoint(map, event.point);
+    if (sensorFeature) {
+      highlightSensor({
+        feature: sensorFeature,
+        map,
+        selectedCellTowerFeatureRef,
+        selectedBuildingOsmIdRef,
+        selectedRoadFeatureRef,
+      });
+
+      onFeatureClickRef.current?.({
+        type: SENSORS_SOURCE_ID,
+        id: getFeatureIdentifier(sensorFeature),
+        feature: sensorFeature,
+        tile,
+      });
+
+      return;
+    }
+
+    const buildingFeature = getBuildingFeatureAtPoint(map, event.point);
+
+    if (buildingFeature) {
+      highlightBuilding({
+        feature: buildingFeature,
+        filtersRef,
+        map,
+        selectedCellTowerFeatureRef,
+        selectedBuildingOsmIdRef,
+        selectedRoadFeatureRef,
+      });
+
+      onFeatureClickRef.current?.({
+        type: "building",
+        id: getFeatureIdentifier(buildingFeature),
+        feature: buildingFeature,
+        tile,
+      });
+
+      return;
+    }
+
+    const roadFeature = getRoadFeatureAtPoint(map, event.point);
+
+    if (roadFeature) {
+      highlightRoad({
+        feature: roadFeature,
+        map,
+        selectedCellTowerFeatureRef,
+        selectedBuildingOsmIdRef,
+        selectedRoadFeatureRef,
+      });
+      onFeatureClickRef.current?.({
+        type: "road",
+        id: getFeatureIdentifier(roadFeature),
+        feature: roadFeature,
+        tile,
+      });
+
+      return;
+    }
+
+    clearSelectedFeature();
+    onFeatureClickRef.current?.(null);
+  };
+}

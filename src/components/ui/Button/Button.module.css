@@ -1,9 +1,7 @@
 .button {
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  padding: var(--space-2) 10px;
   cursor: pointer;
-  font-size: var(--font-size-sm);
   transition: opacity var(--transition-normal);
   position: relative;
   display: inline-flex;

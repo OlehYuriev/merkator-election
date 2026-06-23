@@ -7,11 +7,8 @@
 
 .input {
   width: 100%;
-  padding: var(--space-3) var(--space-2);
 
   font-family: var(--sans);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-normal);
   color: var(--color-text-primary);
 
   background: transparent;
@@ -64,7 +61,6 @@
   display: flex;
   align-items: center;
 
-  height: 100%;
   padding-right: var(--space-2);
 
   background: none;
@@ -77,16 +73,8 @@
   height: 18px;
 }
 
-/* .search {
-  font: inherit;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px 44px 12px 16px;
-  border: 1px solid rgba(17, 24, 39, 0.16);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-  color: #111827;
-  font-size: 15px;
+.search {
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-search);
 }
- */

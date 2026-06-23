@@ -1,0 +1,191 @@
+{
+  "version": 8,
+  "sources": {
+    "osm": {
+      "type": "raster",
+      "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      "tileSize": 256,
+      "attribution": "© OpenStreetMap"
+    },
+    "buildings": {
+      "type": "vector",
+      "url": "http://100.96.69.118:3000/buildings_3d_view"
+    },
+    "roads": {
+      "type": "vector",
+      "url": "http://100.96.69.118:3000/roads_3d_view"
+    },
+    "cell_towers": {
+      "type": "vector",
+      "url": "http://100.96.69.118:3000/cell_towers_view"
+    },
+    "sensor": {
+      "type": "vector",
+      "url": "http://100.96.69.118:3000/sensors_v"
+    }
+  },
+  "layers": [
+    {
+      "id": "osm-tiles",
+      "type": "raster",
+      "source": "osm"
+    },
+    {
+      "id": "roads-casing",
+      "type": "line",
+      "source": "roads",
+      "minzoom": 10,
+      "source-layer": "roads_3d_view",
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          12,
+          3,
+          15,
+          7,
+          18,
+          18
+        ],
+        "line-opacity": 0.5
+      }
+    },
+    {
+      "id": "roads",
+      "type": "line",
+      "source": "roads",
+      "source-layer": "roads_3d_view",
+      "minzoom": 10,
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "any",
+            ["==", ["get", "is_road_repair"], true],
+            ["==", ["get", "is_road_repair"], "true"],
+            ["==", ["get", "is_road_repair"], "так"],
+            ["==", ["get", "is_road_repair"], "yes"],
+            ["==", ["get", "is_road_repair"], 1]
+          ],
+          "#a855f7",
+          "#d89b3d"
+        ],
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          12,
+          1,
+          15,
+          4,
+          18,
+          14
+        ],
+        "line-opacity": 0.65
+      }
+    },
+    {
+      "id": "roads-highlight",
+      "type": "line",
+      "source": "roads",
+      "source-layer": "roads_3d_view",
+      "filter": ["==", ["get", "osm_id"], ""],
+      "minzoom": 10,
+      "paint": {
+        "line-color": "#ffff00",
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          12,
+          2,
+          15,
+          6,
+          18,
+          18
+        ],
+        "line-opacity": 1
+      }
+    },
+    {
+      "id": "buildings-3d",
+      "type": "fill-extrusion",
+      "source": "buildings",
+      "source-layer": "buildings_3d_view",
+      "minzoom": 11,
+      "paint": {
+        "fill-extrusion-height": ["to-number", ["get", "height"], 6],
+        "fill-extrusion-base": 0,
+        "fill-extrusion-color": [
+          "case",
+          [
+            "in",
+            ["get", "state"],
+            ["literal", ["out_of_service", "аварійний"]]
+          ],
+          "#ef4444",
+          [
+            "in",
+            ["get", "state"],
+            ["literal", ["under_construction", "будується"]]
+          ],
+          "#9ca3af",
+          [
+            "all",
+            ["in", ["get", "state"], ["literal", ["in_service", "справний"]]],
+            [
+              "any",
+              ["==", ["get", "is_electricity_supply"], true],
+              ["==", ["get", "is_electricity_supply"], "true"],
+              ["==", ["get", "is_electricity_supply"], "так"],
+              ["==", ["get", "is_electricity_supply"], "yes"],
+              ["==", ["get", "is_electricity_supply"], 1]
+            ]
+          ],
+          "#facc15",
+          "#ffffff"
+        ],
+        "fill-extrusion-opacity": 0.88
+      }
+    },
+    {
+      "id": "buildings-3d-highlight",
+      "type": "fill-extrusion",
+      "source": "buildings",
+      "minzoom": 11,
+      "source-layer": "buildings_3d_view",
+      "filter": ["==", ["get", "osm_id"], ""],
+      "paint": {
+        "fill-extrusion-height": ["to-number", ["get", "height"], 6],
+        "fill-extrusion-base": 0,
+        "fill-extrusion-color": "#ffff00",
+        "fill-extrusion-opacity": 0.98
+      }
+    },
+    {
+      "id": "cell-towers",
+      "type": "fill-extrusion",
+      "source": "cell_towers",
+      "minzoom": 13,
+      "source-layer": "cell_towers_view",
+      "paint": {
+        "fill-extrusion-height": 0,
+        "fill-extrusion-base": 0,
+        "fill-extrusion-color": [
+          "case",
+          [
+            "any",
+            ["==", ["get", "ups"], true],
+            ["==", ["get", "ups"], "true"],
+            ["==", ["get", "ups"], 1]
+          ],
+          "#22c55e",
+          "#2563eb"
+        ],
+        "fill-extrusion-opacity": 0.9
+      }
+    }
+  ]
+}

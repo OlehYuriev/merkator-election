@@ -1,6 +1,9 @@
-import { Field } from "./Field";
-import styles from "./styles.module.css";
+import { Field } from "../Field/Field";
 
+import styles from "./SelectField.module.css";
+
+import type { Size } from "@/types/ui";
+import sizesStyle from "@/styles/sizes.module.css";
 type Option = {
   value: string;
   label: string;
@@ -8,16 +11,18 @@ type Option = {
 type SelectFieldProps = {
   options: Option[];
   label?: string;
-} & React.SelectHTMLAttributes<HTMLSelectElement>;
+  size?: Size;
+} & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "size">;
 
 export function SelectField({
   label = "",
+  size = "sm",
   options,
   ...props
 }: SelectFieldProps) {
   return (
     <Field label={label}>
-      <select {...props} className={styles.default}>
+      <select {...props} className={`${styles.select} ${sizesStyle[size]}`}>
         {options.map((option) => (
           <option key={option.value || "all"} value={option.value}>
             {option.label}

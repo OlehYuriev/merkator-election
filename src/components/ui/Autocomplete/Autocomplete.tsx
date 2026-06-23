@@ -2,6 +2,9 @@ import { Input } from "../input";
 
 import styles from "./Autocomplete.module.css";
 
+import sizesStyle from "@/styles/sizes.module.css";
+import type { InputVariant, Size } from "@/types/ui";
+
 type AutocompleteProps<T> = {
   hasQuery: boolean;
   onClose: () => void;
@@ -16,6 +19,8 @@ type AutocompleteProps<T> = {
   renderItem: (item: T, index: number) => React.ReactNode;
   placeholder?: string;
   getKey?: (item: T, index: number) => string | number;
+  variant?: InputVariant;
+  size?: Size;
 };
 
 export function Autocomplete<T>({
@@ -32,6 +37,8 @@ export function Autocomplete<T>({
   renderItem,
   getKey,
   placeholder,
+  variant = "default",
+  size = "sm",
 }: AutocompleteProps<T>) {
   const noResults =
     !isLoading && !error && results.length === 0 && value.trim().length > 1;
@@ -45,6 +52,8 @@ export function Autocomplete<T>({
           onFocus={onFocus}
           placeholder={placeholder}
           aria-label={placeholder}
+          variant={variant}
+          size={size}
         />
         {hasQuery && (
           <button
@@ -59,7 +68,7 @@ export function Autocomplete<T>({
         )}
       </div>
       {isOpenDropdown && (
-        <div className={styles.dropdown}>
+        <div className={`${styles.dropdown} ${sizesStyle[size]}`}>
           {isLoading && <div className={styles.loading}>Шукаю...</div>}
 
           {!isLoading && error && (
@@ -82,7 +91,7 @@ export function Autocomplete<T>({
         </div>
       )}
       {noResults && (
-        <div className={styles.dropdown}>
+        <div className={`${styles.dropdown} ${sizesStyle[size]}`}>
           <div className={styles.loading}>Нічого не знайдено</div>
         </div>
       )}

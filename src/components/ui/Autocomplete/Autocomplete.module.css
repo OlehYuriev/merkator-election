@@ -29,23 +29,14 @@
 
 .dropdown {
   margin-top: var(--space-2);
-
+  font-family: var(--sans);
   overflow: hidden;
   border-radius: var(--radius-md);
+  border: 1px solid transparent;
 
-  background: rgba(255, 255, 255, 0.98);
+  background: var(--color-bg-surface);
   box-shadow: var(--shadow-search);
-
   color: var(--color-text-primary);
-}
-
-.loading,
-.error,
-.empty {
-  padding: var(--space-3) var(--space-4);
-
-  font-family: var(--sans);
-  font-size: var(--font-size-sm);
 }
 
 .error {
@@ -60,7 +51,7 @@
 .itemButton {
   width: 100%;
 
-  padding: var(--space-3);
+  padding: var(--space-1) 0;
 
   text-align: left;
 

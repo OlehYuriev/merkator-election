@@ -21,6 +21,7 @@ export function Drawer({ open, onClose, children, title }: Props) {
               type="button"
               onClick={onClose}
               aria-label="Закрити панель"
+              className={styles.closeButton}
             >
               Закрити
             </Button>

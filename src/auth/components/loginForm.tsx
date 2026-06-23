@@ -1,7 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 
 import { loginSchema, type LoginFormData } from "../schemas";
+import { useAuth } from "../hooks/useAuth";
 
 import styles from "./auth.module.css";
 
@@ -11,6 +13,8 @@ import { Button } from "@/components/ui/Button";
 import { notify } from "@/utils";
 
 export function LoginForm() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
   const methods = useForm<LoginFormData>({
     mode: "onSubmit",
     resolver: zodResolver(loginSchema),
@@ -28,7 +32,8 @@ export function LoginForm() {
   const onSubmit = handleSubmit(async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 2000));
     notify.success("Все ок!");
-
+    login();
+    navigate("/");
     console.log(data);
   });
 
@@ -37,11 +42,22 @@ export function LoginForm() {
       <h1 className={styles.title}>Login</h1>
       <Form methods={methods} onSubmit={onSubmit}>
         <div className={styles.form}>
-          <RHFInput name="login" placeholder="Login" />
-          <RHFInput type="password" name="password" placeholder="Пароль" />
+          <RHFInput name="login" placeholder="Login" label="Login" size="md" />
+          <RHFInput
+            type="password"
+            name="password"
+            placeholder="Пароль"
+            label="Пароль"
+            size="md"
+          />
 
           <div className={styles.actions}>
-            <Button type="submit" variant="primary" loading={isSubmitting}>
+            <Button
+              type="submit"
+              variant="primary"
+              loading={isSubmitting}
+              size="md"
+            >
               Увійти
             </Button>
           </div>

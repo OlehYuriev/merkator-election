@@ -1,0 +1,26 @@
+.error {
+  margin-bottom: 12px;
+  color: #b00020;
+  font-size: 14px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  padding: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+  text-align: left;
+  word-break: break-word;
+}
+
+.table th {
+  width: 40%;
+  color: #4b5563;
+  font-weight: 600;
+}

@@ -77,7 +77,7 @@
   /* ─── Border radius ─── */
   --radius-sm: 6px;
   --radius-md: 12px;
-  --radius-full: 100%;
+  --radius-full: 999px;
 
   /* ─── Shadows ─── */
   --shadow-sm: 0px 2px 10px rgba(0, 0, 0, 0.04);

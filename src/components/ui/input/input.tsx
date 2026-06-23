@@ -5,17 +5,30 @@ import { Field } from "../Field";
 
 import styles from "./Input.module.css";
 
+import sizesStyle from "@/styles/sizes.module.css";
 import { EyeICon, EyeOff } from "@/components/icons/eye";
+import type { InputVariant, Size } from "@/types/ui";
 
-type Props = InputHTMLAttributes<HTMLInputElement> & {
+type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
   label?: string;
   error?: string | null;
   leftIcon?: React.ReactNode;
+  variant?: InputVariant;
+  size?: Size;
 };
 
 export const Input = forwardRef<HTMLInputElement, Props>(
   (
-    { label, error, leftIcon, type = "text", className = "", ...props },
+    {
+      label,
+      error,
+      leftIcon,
+      type = "text",
+      variant = "default",
+      size = "sm",
+      className = "",
+      ...props
+    },
     ref,
   ) => {
     const [showPassword, setShowPassword] = useState(false);
@@ -35,6 +48,8 @@ export const Input = forwardRef<HTMLInputElement, Props>(
               styles.input,
               error ? styles.error : "",
               leftIcon ? styles.withIcon : "",
+              styles[variant],
+              sizesStyle[size],
               className,
             ].join(" ")}
             {...props}
