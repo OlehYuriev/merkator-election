@@ -38,7 +38,7 @@ export function LoginForm() {
       <Form methods={methods} onSubmit={onSubmit}>
         <div className={styles.form}>
           <RHFInput name="login" placeholder="Login" />
-          <RHFInput name="password" placeholder="Пароль" />
+          <RHFInput type="password" name="password" placeholder="Пароль" />
 
           <div className={styles.actions}>
             <Button type="submit" variant="primary" loading={isSubmitting}>

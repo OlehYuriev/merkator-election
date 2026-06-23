@@ -1,58 +1,75 @@
 .wrapper {
   position: relative;
-  width: 100%;
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .input {
   width: 100%;
-  font-size: 14px;
+  padding: var(--space-3) var(--space-2);
 
-  border: 1px solid #cbd5e1;
-  outline: none;
+  font-family: var(--sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
 
   background: transparent;
-  transition: border-color 0.2s ease;
-  width: 100%;
-  padding: 12px 8px;
 
-  border-radius: 6px;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .input:focus {
-  border: 1px solid #3b82f6;
+  border-color: var(--color-border-focus);
+}
+
+.input:disabled {
+  background: var(--color-disabled);
+  color: var(--color-gray-400);
+  cursor: not-allowed;
 }
 
 .withIcon {
-  padding-left: 34px;
+  padding-left: calc(var(--icon-btn-size) + var(--space-2));
 }
 
 .error {
-  border: 1px solid #ef4444;
+  border-color: var(--color-border-error);
 }
 
 .leftIcon {
   position: absolute;
   left: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
+
+  width: var(--icon-btn-size);
   height: 100%;
+
   pointer-events: none;
 }
 
 .eyeButton {
   position: absolute;
   right: 0;
+
+  display: flex;
+  align-items: center;
+
+  height: 100%;
+  padding-right: var(--space-2);
+
   background: none;
   border: none;
   cursor: pointer;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  padding-right: 6px;
 }
 
 .eyeIcon {

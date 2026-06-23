@@ -17,7 +17,7 @@ export function RHFInput({ name, ...props }: Props) {
       control={control}
       render={({ field, fieldState: { error } }) => (
         <div>
-          <Input {...field} {...props} />
+          <Input error={error?.message} {...field} {...props} />
 
           <ErrorMessage message={error?.message} />
         </div>

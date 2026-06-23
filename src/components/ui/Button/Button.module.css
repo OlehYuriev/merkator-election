@@ -1,10 +1,10 @@
 .button {
   border: none;
-  border-radius: 6px;
-  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) 10px;
   cursor: pointer;
-  font-size: 14px;
-  transition: opacity 0.3s ease;
+  font-size: var(--font-size-sm);
+  transition: opacity var(--transition-normal);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -12,6 +12,7 @@
   width: 100%;
   opacity: 1;
 }
+
 .button:disabled,
 .button:hover {
   opacity: 0.8;
@@ -19,29 +20,34 @@
 
 .button:disabled {
   cursor: default;
+  background: var(--color-disable);
+  cursor: not-allowed;
 }
+
 .default {
-  background: #eeeeee;
-  color: #111827;
+  background: var(--color-bg-muted);
+  color: var(--color-text-primary);
 }
 
 .primary {
-  background: #2563eb;
-  color: white;
-  font-weight: 700;
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-inverted);
+  font-weight: var(--font-weight-bold);
 }
 
 .dark {
-  background: #111827;
-  color: #ffffff;
+  background: var(--color-gray-900);
+  color: var(--color-text-inverted);
 }
 
 .dark:hover {
-  background: #374151;
+  background: var(--color-gray-700);
 }
+
 .icon {
-  width: 28px;
-  height: 28px;
+  width: var(--icon-btn-size);
+  height: var(--icon-btn-size);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -54,34 +60,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
 }
 
 .confirm {
-  border: 1px solid #16a34a;
-  background: #22c55e;
-  color: #ffffff;
+  border: 1px solid var(--color-success-hover);
+  background: var(--color-success);
+  color: var(--color-text-inverted);
 }
 
 .confirm:hover {
-  background: #16a34a;
+  background: var(--color-success-hover);
 }
 
 .cancel {
-  border: 1px solid #dc2626;
-  background: #ef4444;
-  color: #ffffff;
+  border: 1px solid var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-text-inverted);
 }
 
 .cancel:hover {
-  background: #dc2626;
-}
-.confirm:disabled,
-.cancel:disabled {
-  background: #fee2e2;
-  cursor: not-allowed;
-  opacity: 0.7;
+  background: var(--color-danger-hover);
 }
 
 .text {
@@ -91,10 +91,6 @@
   font: inherit;
   text-align: left;
   line-height: inherit;
-}
-
-.text:disabled {
-  cursor: default;
 }
 
 .hidden {

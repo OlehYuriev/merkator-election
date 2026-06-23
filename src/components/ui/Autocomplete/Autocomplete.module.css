@@ -1,19 +1,25 @@
 .clear {
   position: absolute;
   top: 50%;
-  right: 12px;
+  right: var(--space-3);
   transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
+
+  width: var(--icon-btn-size);
+  height: var(--icon-btn-size);
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   border: none;
-  border-radius: 50%;
-  background: #eeeeee;
-  color: #111827;
+  border-radius: var(--radius-full);
+
+  background: var(--color-bg-muted);
+  color: var(--color-text-primary);
+
   font-size: 18px;
   line-height: 1;
+
   cursor: pointer;
 }
 
@@ -22,23 +28,28 @@
 }
 
 .dropdown {
-  margin-top: 8px;
+  margin-top: var(--space-2);
+
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
+
   background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-  color: #111827;
+  box-shadow: var(--shadow-search);
+
+  color: var(--color-text-primary);
 }
 
 .loading,
 .error,
 .empty {
-  padding: 12px 16px;
-  font-size: 14px;
+  padding: var(--space-3) var(--space-4);
+
+  font-family: var(--sans);
+  font-size: var(--font-size-sm);
 }
 
 .error {
-  color: #b91c1c;
+  color: var(--color-danger);
 }
 
 .list {
@@ -48,9 +59,13 @@
 
 .itemButton {
   width: 100%;
+
+  padding: var(--space-3);
+
   text-align: left;
-  padding: 10px;
+
   background: transparent;
   border: none;
+
   cursor: pointer;
 }

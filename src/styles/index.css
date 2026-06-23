@@ -1,0 +1,30 @@
+@import "./tokens.css";
+
+:root {
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--color-bg-surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+}
+
+body {
+  color: #000;
+}
