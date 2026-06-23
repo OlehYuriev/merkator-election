@@ -1,4 +1,5 @@
-import { InputField } from "../Field/InputField";
+import { Input } from "../input";
+
 import styles from "./Autocomplete.module.css";
 
 type AutocompleteProps<T> = {
@@ -37,8 +38,7 @@ export function Autocomplete<T>({
   return (
     <>
       <div className={styles.wrapper}>
-        <InputField
-          variant="search"
+        <Input
           type="text"
           value={value}
           onChange={(event) => onChange(event.target.value)}
