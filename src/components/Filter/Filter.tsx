@@ -36,6 +36,7 @@ const Filter = ({
 
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    activeFilterType: FilterType,
   ) => {
     const target = event.target;
 
@@ -67,7 +68,7 @@ const Filter = ({
           marginBottom: isCollapsed ? 0 : 12,
         }}
       >
-        <h3 className={styles.title}>Фільтри</h3>
+        <h3 className={styles.title}>Шари</h3>
 
         <Button
           onClick={() => setIsCollapsed((currentValue) => !currentValue)}
@@ -81,45 +82,57 @@ const Filter = ({
 
       {!isCollapsed && (
         <>
-          <div className={styles.filterTypeGroup} style={{ gap: "8px" }}>
-            {FILTER_TYPES.map((filterType) => (
+          {FILTER_TYPES.map((filterType) => (
+            <div
+              key={filterType.value}
+              className={`${styles.layerItem} ${
+                activeFilterType === filterType.value
+                  ? styles.activeLayerItem
+                  : ""
+              }`}
+            >
+              <CommonLayerSettings
+                values={filters[filterType.value].isVisible}
+                onChange={(e) => handleChange(e, filterType.value)}
+              />
               <Button
-                key={filterType.value}
-                variant={
-                  activeFilterType === filterType.value ? "primary" : "default"
-                }
+                variant={"text"}
                 onClick={() => onActiveFilterTypeChange(filterType.value)}
+                className={`${styles.layerButton} ${filterType.value === activeFilterType ? styles.active : ""}`}
               >
                 {filterType.label}
               </Button>
-            ))}
-          </div>
+            </div>
+          ))}
 
-          <CommonLayerSettings
-            values={filters[activeFilterType].isVisible}
-            onChange={handleChange}
-          />
+          <h3 className={`${styles.title} ${styles.filtersTitle}`}>Фільтри</h3>
 
           {activeFilterType === "roads" && (
-            <RoadsFilters values={filters.roads} onChange={handleChange} />
+            <RoadsFilters
+              values={filters.roads}
+              onChange={(e) => handleChange(e, activeFilterType)}
+            />
           )}
 
           {activeFilterType === "buildings" && (
             <BuildingsFilters
               values={filters.buildings}
-              onChange={handleChange}
+              onChange={(e) => handleChange(e, activeFilterType)}
             />
           )}
 
           {activeFilterType === "cellTowers" && (
             <CellTowersFilters
               values={filters.cellTowers}
-              onChange={handleChange}
+              onChange={(e) => handleChange(e, activeFilterType)}
             />
           )}
 
           {activeFilterType === "sensors" && (
-            <SensorsFilters values={filters.sensors} onChange={handleChange} />
+            <SensorsFilters
+              values={filters.sensors}
+              onChange={(e) => handleChange(e, activeFilterType)}
+            />
           )}
           <Button onClick={onReset} style={{ width: "100%" }}>
             Скинути фільтри

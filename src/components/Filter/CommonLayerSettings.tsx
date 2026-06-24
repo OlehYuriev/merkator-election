@@ -7,16 +7,12 @@ type Props = {
 
 export function CommonLayerSettings({ values, onChange }: Props) {
   return (
-    <div className={styles.filterTypeGroup}>
-      <label className={styles.label}>
-        <input
-          type="checkbox"
-          name="isVisible"
-          checked={values}
-          onChange={onChange}
-        />
-        Відображати шар
-      </label>
-    </div>
+    <input
+      type="checkbox"
+      name="isVisible"
+      checked={values}
+      onChange={onChange}
+      className={styles.checkbox}
+    />
   );
 }

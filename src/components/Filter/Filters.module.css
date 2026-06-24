@@ -26,24 +26,46 @@
 }
 
 .title {
-  margin: 0;
   font-size: var(--font-size-lg);
-  white-space: nowrap;
+}
+.filtersTitle {
+  margin-block: var(--space-3);
+  text-align: center;
 }
 .toggleButton {
   width: 34px;
 }
+
 .filterTypeGroup {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  margin-block: var(--space-3);
 }
 
-.label {
+.layerItem {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: var(--font-weight-semibold);
+}
+
+.layerButton {
+  padding-block: 2px;
+  background: transparent;
+  transition: color var(--transition-fast);
+  font-size: 12px;
+  flex: 0;
+  white-space: nowrap;
+}
+
+.layerButton:hover {
+  color: var(--color-primary);
+}
+
+.layerButton.active {
+  color: var(--color-primary);
+}
+.checkbox {
+  width: 10px;
+  height: 10px;
+  cursor: pointer;
 }

@@ -39,10 +39,10 @@ export function LoginForm() {
 
   return (
     <section>
-      <h1 className={styles.title}>Login</h1>
+      <h1 className={styles.title}>Увійти у систему</h1>
       <Form methods={methods} onSubmit={onSubmit}>
         <div className={styles.form}>
-          <RHFInput name="login" placeholder="Login" label="Login" size="md" />
+          <RHFInput name="login" placeholder="Логін" label="Логін" size="md" />
           <RHFInput
             type="password"
             name="password"
