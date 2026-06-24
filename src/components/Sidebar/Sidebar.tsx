@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { useUpdateFeatureField } from "../../hooks/useUpdateFeatureField";
 import type { FeatureType, MapFeature, Tile } from "../../types/geometry";
 import { Drawer } from "../ui/Drawer";
+import { ErrorMessage } from "../ui/ErrorMessage";
 
 import { createRows } from "./utils";
 import { FEATURE_TYPE_TITLES, NUMBER_FIELDS } from "./config";
@@ -107,8 +108,9 @@ const Sidebar = ({
       {feature && (
         <>
           {(localError || error) && (
-            <div className={styles.error}>{localError || error?.message}</div>
+            <ErrorMessage message={localError || error?.message} />
           )}
+
           <table className={styles.table}>
             <tbody>
               {rows.map((row) => (

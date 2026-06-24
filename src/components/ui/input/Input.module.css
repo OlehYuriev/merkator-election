@@ -76,5 +76,5 @@
 .search {
   border-radius: var(--radius-full);
   background: var(--color-bg-surface);
-  box-shadow: var(--shadow-search);
+  box-shadow: var(--shadow-xl);
 }

@@ -31,7 +31,7 @@ export function LoginForm() {
 
   const onSubmit = handleSubmit(async (data) => {
     await new Promise((resolve) => setTimeout(resolve, 2000));
-    notify.success("Все ок!");
+    notify.success("Вхід успішний!");
     login();
     navigate("/");
     console.log(data);

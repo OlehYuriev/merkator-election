@@ -1,18 +1,17 @@
 .mapFilters {
   position: absolute;
-  left: 16px;
-  top: 16px;
+  left: var(--space-4);
+  top: var(--space-4);
   z-index: 2;
 
   max-height: calc(100vh - 32px);
   overflow-y: auto;
 
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-xl);
 
-  font-family: sans-serif;
-  color: #1f2933;
+  color: var(--color-text-secondary);
 
   transition:
     width 180ms ease,
@@ -23,22 +22,22 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   white-space: nowrap;
 }
 .toggleButton {
-  flex: 0;
+  width: 34px;
 }
 .filterTypeGroup {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
 }
 
 .label {
@@ -46,5 +45,5 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }

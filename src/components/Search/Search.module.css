@@ -1,13 +1,13 @@
 .searchContainer {
   position: absolute;
-  top: 16px;
+  top: var(--space-4);
   z-index: 3;
   font-family: sans-serif;
 }
 
 .withSidebar {
   left: 376px;
-  right: 16px;
+  right: var(--space-4);
   width: auto;
   max-width: 460px;
   margin: 0 auto;
@@ -22,13 +22,13 @@
 
 .title {
   display: block;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
 }
 
 .description {
   display: block;
   margin-top: 2px;
   color: #6b7280;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
 }
