@@ -4,7 +4,9 @@ export const AuthLayoutRoute = lazy(
   () => import("@/layout/AuthLayout/AuthLayout"),
 );
 
-export const AppLayoutRoute = lazy(() => import("@/layout/AppLayout"));
+export const AppLayoutRoute = lazy(
+  () => import("@/layout/AppLayout/AppLayout"),
+);
 
 export const LoginRoute = lazy(() => import("@/pages/Login"));
 
