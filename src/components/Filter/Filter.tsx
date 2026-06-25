@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { Button } from "../ui/Button";
 import type { Filters, FilterType } from "../../types/filters";
+import type { LayerVisibility } from "../Map/constants/visibleLayers";
 
 import { CommonLayerSettings } from "./CommonLayerSettings";
 import { RoadsFilters } from "./RoadsFilters";
@@ -23,6 +24,10 @@ type FilterProps = {
   onActiveFilterTypeChange: (type: FilterType) => void;
   onChange: (filters: Filters) => void;
   onReset: () => void;
+  layerVisibility: LayerVisibility;
+  onLayerVisibilityChange: React.Dispatch<
+    React.SetStateAction<LayerVisibility>
+  >;
 };
 
 const Filter = ({
@@ -31,6 +36,8 @@ const Filter = ({
   onActiveFilterTypeChange,
   onChange,
   onReset,
+  layerVisibility,
+  onLayerVisibilityChange,
 }: FilterProps) => {
   const [isCollapsed, setIsCollapsed] = useState(true);
 
@@ -92,8 +99,15 @@ const Filter = ({
               }`}
             >
               <CommonLayerSettings
-                values={filters[filterType.value].isVisible}
-                onChange={(e) => handleChange(e, filterType.value)}
+                values={layerVisibility[filterType.value]}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+
+                  onLayerVisibilityChange({
+                    ...layerVisibility,
+                    [filterType.value]: checked,
+                  });
+                }}
               />
               <Button
                 variant={"text"}

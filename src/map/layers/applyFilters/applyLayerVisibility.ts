@@ -13,13 +13,16 @@ import {
   SENSORS_HIGHLIGHT_LAYER_ID,
 } from "@/map/config";
 import { setLayerVisibility } from "@/map/lib";
-import type { Filters } from "@/types/filters";
+import type { LayerVisibility } from "@/components/Map/constants/visibleLayers";
 
-export function applyLayerVisibility(map: Map, filters: Filters) {
-  const areBuildingsVisible = filters?.buildings?.isVisible !== false;
-  const areRoadsVisible = filters?.roads?.isVisible !== false;
-  const areCellTowersVisible = filters?.cellTowers?.isVisible !== false;
-  const areSensorsVisible = filters?.sensors?.isVisible !== false;
+export function applyLayerVisibility(
+  map: Map,
+  layerVisibility: LayerVisibility,
+) {
+  const areBuildingsVisible = layerVisibility?.buildings !== false;
+  const areRoadsVisible = layerVisibility?.roads !== false;
+  const areCellTowersVisible = layerVisibility?.cellTowers !== false;
+  const areSensorsVisible = layerVisibility?.sensors !== false;
 
   setLayerVisibility(map, BUILDINGS_LAYER_ID, areBuildingsVisible);
   setLayerVisibility(map, BUILDINGS_HIGHLIGHT_LAYER_ID, areBuildingsVisible);
@@ -34,11 +37,4 @@ export function applyLayerVisibility(map: Map, filters: Filters) {
 
   setLayerVisibility(map, SENSORS_CORE_LAYER_ID, areSensorsVisible);
   setLayerVisibility(map, SENSORS_HIGHLIGHT_LAYER_ID, areSensorsVisible);
-
-  return {
-    areBuildingsVisible,
-    areRoadsVisible,
-    areCellTowersVisible,
-    areSensorsVisible,
-  };
 }

@@ -8,8 +8,9 @@ import type { FilterType } from "../../types/filters";
 import type { SelectedFeature } from "../../types/geometry";
 import type { SearchMapObject } from "../../types/map";
 
-import { DEFAULT_FILTERS } from "./constants/DEFAULT_FILTERS";
+import { DEFAULT_FILTERS } from "./constants/filters";
 import styles from "./MapContainer.module.css";
+import { DEFAULT_LAYER_VISIBILITY } from "./constants/visibleLayers";
 
 import { useMapTiles } from "@/map/hooks";
 import { SENSORS_SOURCE_ID } from "@/map/config";
@@ -17,17 +18,20 @@ import { SENSORS_SOURCE_ID } from "@/map/config";
 const MapContainer = () => {
   const [selectedFeature, setSelectedFeature] =
     useState<SelectedFeature | null>(null);
+
   useEffect(() => {
     console.log("Selected feature:", selectedFeature);
   }, [selectedFeature]);
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
 
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [layerVisibility, setLayerVisibility] = useState(
+    DEFAULT_LAYER_VISIBILITY,
+  );
   const [activeFilterType, setActiveFilterType] =
     useState<FilterType>("buildings");
 
   const handleFeatureClick = useCallback(
     (selectedItem: SelectedFeature | null) => {
-      console.log("Feature clicked:", selectedItem);
       setSelectedFeature(selectedItem);
     },
     [],
@@ -37,6 +41,7 @@ const MapContainer = () => {
     useMapLibreMap({
       onFeatureClick: handleFeatureClick,
       filters,
+      layerVisibility,
     });
 
   const {
@@ -129,10 +134,12 @@ const MapContainer = () => {
       />
       <Filter
         activeFilterType={activeFilterType}
-        filters={filters}
         onActiveFilterTypeChange={setActiveFilterType}
-        onChange={setFilters}
         onReset={handleResetFilters}
+        filters={filters}
+        onChange={setFilters}
+        layerVisibility={layerVisibility}
+        onLayerVisibilityChange={setLayerVisibility}
       />
 
       <div

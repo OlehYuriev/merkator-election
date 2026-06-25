@@ -16,12 +16,6 @@
   opacity: 0.8;
 }
 
-.button:disabled {
-  cursor: default;
-  background: var(--color-disable);
-  cursor: not-allowed;
-}
-
 .default {
   background: var(--color-bg-muted);
   color: var(--color-text-primary);

@@ -1,5 +1,4 @@
 export interface Buildings {
-  isVisible: boolean;
   energySupply: string;
   waterSupply: string;
   gasSupply: string;
@@ -7,7 +6,6 @@ export interface Buildings {
 }
 
 export interface CellTowers {
-  isVisible: boolean;
   ups: string;
   typeOfSupply: string;
   batteryLifeFrom: string;
@@ -16,7 +14,6 @@ export interface CellTowers {
 }
 
 export interface Roads {
-  isVisible: boolean;
   roadRepair: string;
   repairStart: string;
   repairEnd: string;
@@ -24,7 +21,6 @@ export interface Roads {
 }
 
 export interface Sensors {
-  isVisible: boolean;
   status: string;
   sensor_type: string;
 }

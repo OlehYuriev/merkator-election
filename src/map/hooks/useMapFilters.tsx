@@ -2,28 +2,24 @@ import { useEffect } from "react";
 import type { Map } from "maplibre-gl";
 
 import {
-  applyHighlightFilters,
   applyLayerFilters,
   applyLayerVisibility,
 } from "../layers/applyFilters";
 
-import type { MapFeature } from "@/types/geometry";
 import type { Filters } from "@/types/filters";
+import type { LayerVisibility } from "@/components/Map/constants/visibleLayers";
 
 type UseMapFiltersProps = {
   mapRef: React.RefObject<Map | null>;
   filters: Filters;
-  selectedBuildingOsmIdRef: React.RefObject<string | null>;
-  selectedRoadFeatureRef: React.RefObject<MapFeature | null>;
-  selectedCellTowerFeatureRef: React.RefObject<MapFeature | null>;
+  layerVisibility: LayerVisibility;
 };
 
 export const useMapFilters = ({
   mapRef,
   filters,
-  selectedBuildingOsmIdRef,
-  selectedRoadFeatureRef,
-  selectedCellTowerFeatureRef,
+
+  layerVisibility,
 }: UseMapFiltersProps) => {
   useEffect(() => {
     const map = mapRef.current;
@@ -31,40 +27,39 @@ export const useMapFilters = ({
 
     const applyFilters = () => {
       if (!map.isStyleLoaded()) return;
-      const { areBuildingsVisible, areRoadsVisible, areCellTowersVisible } =
-        applyLayerVisibility(map, filters);
 
+      applyLayerVisibility(map, layerVisibility);
       applyLayerFilters(map, filters);
 
-      applyHighlightFilters({
-        map,
-        filters,
-        areBuildingsVisible,
-        areRoadsVisible,
-        areCellTowersVisible,
-        selectedBuildingOsmIdRef,
-        selectedRoadFeatureRef,
-        selectedCellTowerFeatureRef,
-      });
+      // const areBuildingsVisible = layerVisibility?.buildings !== false;
+      // const areRoadsVisible = layerVisibility?.roads !== false;
+      // const areCellTowersVisible = layerVisibility?.cellTowers !== false;
+      // const areSensorsVisible = layerVisibility?.sensors !== false;
+
+      // applyHighlightFilters({
+      //   map,
+      //   filters,
+      //   areBuildingsVisible,
+      //   areRoadsVisible,
+      //   areCellTowersVisible,
+      //   selectedBuildingOsmIdRef,
+      //   selectedRoadFeatureRef,
+      //   selectedCellTowerFeatureRef,
+      // });
     };
 
-    if (map.isStyleLoaded()) {
-      applyFilters();
-      return;
-    }
-    try {
-      applyFilters();
-      return;
-    } catch (error) {
-      console.error("Error waiting for style to load:", error);
-    }
+    applyFilters();
 
-    map.once("load", applyFilters);
-  }, [
-    filters,
-    mapRef,
-    selectedBuildingOsmIdRef,
-    selectedCellTowerFeatureRef,
-    selectedRoadFeatureRef,
-  ]);
+    const handleStyleData = () => {
+      applyFilters();
+    };
+
+    map.on("styledata", handleStyleData);
+    map.on("idle", handleStyleData);
+
+    return () => {
+      map.off("styledata", handleStyleData);
+      map.off("idle", handleStyleData);
+    };
+  }, [filters, mapRef, layerVisibility]);
 };

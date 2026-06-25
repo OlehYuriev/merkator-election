@@ -20,17 +20,20 @@ import {
 } from "@/map/lib/events";
 import { addCellTowersLayers, addSensorsLayers } from "@/map/layers";
 import { useMapFilters, useSelectedFeature } from "@/map/hooks";
+import type { LayerVisibility } from "@/components/Map/constants/visibleLayers";
 
 type UseMapLibreMapProps = {
   onFeatureClick?: (feature: SelectedFeature | null) => void;
   filters: Filters;
   mapOptions?: MapLibreInitOptions;
+  layerVisibility: LayerVisibility;
 };
 type OnFeatureClick = (feature: SelectedFeature | null) => void;
 
 export const useMapLibreMap = ({
   onFeatureClick,
   filters,
+  layerVisibility,
   mapOptions = DEFAULT_MAP_OPTIONS,
 }: UseMapLibreMapProps) => {
   const mapContainerRef = useRef(null);
@@ -170,9 +173,7 @@ export const useMapLibreMap = ({
   useMapFilters({
     mapRef,
     filters,
-    selectedBuildingOsmIdRef,
-    selectedRoadFeatureRef,
-    selectedCellTowerFeatureRef,
+    layerVisibility,
   });
 
   return {
