@@ -126,22 +126,6 @@ export const useMapLibreMap = ({
 
     map.once("load", async () => {
       try {
-        map.addSource("trees", {
-          type: "geojson",
-          data: {
-            type: "FeatureCollection",
-            features: [
-              {
-                type: "Feature",
-                geometry: {
-                  type: "Point",
-                  coordinates: [30.743, 46.485],
-                },
-                properties: {},
-              },
-            ],
-          },
-        });
         addTerrain(map);
         loadCellTowerIcons(map);
         addCellTowersLayers(map);
