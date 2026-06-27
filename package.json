@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "preview": "vite preview",
-    "format": "eslint . --fix && prettier --write ."
+    "format": "eslint . --fix && prettier --write .",
+    "typecheck": "tsc -b",
+    "validate": "npm run typecheck && npm run lint"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
