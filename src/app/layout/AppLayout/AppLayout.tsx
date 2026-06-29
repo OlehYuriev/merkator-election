@@ -8,10 +8,10 @@ import { UserMenu } from "@/shared/components/UserMenu";
 
 export default function AppLayout() {
   return (
-    <div>
-      <div className={styles.container}>
+    <div className={styles.container}>
+      <header className={styles.header}>
         <UserMenu />
-      </div>
+      </header>
       <Suspense fallback={<LoadingScreen />}>
         <Outlet />
       </Suspense>

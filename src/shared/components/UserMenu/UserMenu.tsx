@@ -15,7 +15,7 @@ const user = {
 
 const links = [
   { to: paths.home, label: "Карта" },
-  { to: "/profile", label: "Профіль" },
+  { to: paths.profile, label: "Профіль" },
 ];
 export function UserMenu() {
   const [isOpen, setIsOpen] = useState(false);

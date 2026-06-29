@@ -28,5 +28,6 @@ button {
 }
 
 body {
-  color: #000;
+  background: var(--color-bg-page);
+  min-height: 100vh;
 }

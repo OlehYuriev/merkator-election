@@ -1,0 +1,23 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.left,
+.right {
+  max-width: 500px;
+}
+
+.avatar {
+  margin-bottom: var(--space-5);
+}
+
+.actions {
+  max-width: 160px;
+  margin-top: var(--space-1);
+}
+
+.title {
+  margin-bottom: var(--space-5);
+}

@@ -10,7 +10,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const init = async () => {
       try {
         await new Promise((resolve) => setTimeout(resolve, 1000));
-        setIsAuthenticated(false);
+        setIsAuthenticated(true);
       } catch {
         setIsAuthenticated(false);
       } finally {

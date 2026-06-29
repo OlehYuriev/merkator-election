@@ -6,6 +6,7 @@ import {
   AuthLayoutRoute,
   LoginRoute,
   MapPageRoute,
+  ProfileRoute,
 } from "./config/lazy";
 import { PublicRoute } from "./PublicRoute";
 import { paths } from "./config/paths";
@@ -25,7 +26,13 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <AppLayoutRoute />,
-        children: [{ index: true, element: <MapPageRoute /> }],
+        children: [
+          { index: true, element: <MapPageRoute /> },
+          {
+            path: paths.profile,
+            element: <ProfileRoute />,
+          },
+        ],
       },
     ],
   },
