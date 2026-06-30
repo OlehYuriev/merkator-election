@@ -4,11 +4,11 @@ import { Outlet } from "react-router";
 import styles from "./AppLayout.module.css";
 
 import { LoadingScreen } from "@/shared/ui/LoadingScreen";
-import { UserMenu } from "@/shared/components/UserMenu";
+import { UserMenu } from "@/features/UserMenu";
 
 export default function AppLayout() {
   return (
-    <div className={styles.container}>
+    <div>
       <header className={styles.header}>
         <UserMenu />
       </header>

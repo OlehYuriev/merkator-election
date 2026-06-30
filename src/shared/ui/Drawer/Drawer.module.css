@@ -1,10 +1,7 @@
 .drawer {
   position: fixed;
-  top: 0;
-  left: 0;
   z-index: 1000;
-
-  transform: translateX(-100%);
+  top: 0;
   transition:
     width var(--transition-fast),
     transform var(--transition-fast);
@@ -45,9 +42,24 @@
   padding: var(--space-4);
 }
 
-.open {
-  transform: translateX(0);
-}
 .closeButton {
   flex: 0;
+}
+
+.right {
+  right: 0;
+  transform: translateX(100%);
+}
+
+.right.open {
+  transform: translateX(0);
+}
+
+.left {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.left.open {
+  transform: translateX(0);
 }

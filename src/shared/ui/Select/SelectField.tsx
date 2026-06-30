@@ -10,7 +10,7 @@ type Option = {
 };
 type SelectFieldProps = {
   options: Option[];
-  label?: string;
+  label?: string | undefined;
   size?: Size;
 } & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "size">;
 

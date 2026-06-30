@@ -26,7 +26,10 @@ button {
   border: none;
   cursor: pointer;
 }
-
+ul,
+ol {
+  list-style-type: none;
+}
 body {
   background: var(--color-bg-page);
   min-height: 100vh;

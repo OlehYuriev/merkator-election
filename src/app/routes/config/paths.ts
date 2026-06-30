@@ -3,5 +3,4 @@ export const paths = {
     login: "/auth/login",
   },
   home: "/",
-  profile: "/profile",
 };

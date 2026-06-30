@@ -7,11 +7,20 @@ type Props = {
   open: boolean;
   onClose: () => void;
   children: React.ReactNode;
+  position?: "left" | "right";
 };
 
-export function Drawer({ open, onClose, children, title }: Props) {
+export function Drawer({
+  open,
+  onClose,
+  children,
+  title,
+  position = "left",
+}: Props) {
   return (
-    <aside className={`${styles.drawer} ${open ? styles.open : ""}`}>
+    <aside
+      className={`${styles.drawer}   ${styles[position]} ${open ? styles.open : ""}`}
+    >
       {open && (
         <>
           <div className={styles.header}>

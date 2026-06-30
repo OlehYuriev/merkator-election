@@ -1,5 +1,5 @@
 .wrapper {
-  --avatar-size: 160px;
+  --avatar-size: 140px;
   font-size: calc(var(--avatar-size) / 10);
   display: flex;
   flex-direction: column;

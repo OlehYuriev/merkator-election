@@ -11,5 +11,3 @@ export const AppLayoutRoute = lazy(
 export const LoginRoute = lazy(() => import("@/pages/Login"));
 
 export const MapPageRoute = lazy(() => import("@/pages/MapPage"));
-
-export const ProfileRoute = lazy(() => import("@/pages/ProfilePage"));
