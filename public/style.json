@@ -22,13 +22,41 @@
     "sensor": {
       "type": "vector",
       "url": "http://100.96.69.118:3000/sensors_v"
+    },
+    "terrain": {
+      "type": "raster-dem",
+      "tiles": [
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+      ],
+      "tileSize": 256,
+      "encoding": "terrarium",
+      "minzoom": 11,
+      "maxzoom": 14
     }
+  },
+  "terrain": {
+    "source": "terrain",
+    "exaggeration": 1
   },
   "layers": [
     {
       "id": "osm-tiles",
       "type": "raster",
       "source": "osm"
+    },
+    {
+      "id": "hillshade",
+      "type": "hillshade",
+      "source": "terrain",
+      "minzoom": 11,
+      "paint": {
+        "hillshade-exaggeration": 0.8,
+        "hillshade-shadow-color": "#1f1f1f",
+        "hillshade-highlight-color": "#ffffff",
+        "hillshade-accent-color": "#888888",
+        "hillshade-illumination-direction": 315,
+        "hillshade-illumination-anchor": "map"
+      }
     },
     {
       "id": "roads-casing",
@@ -109,6 +137,7 @@
         "line-opacity": 1
       }
     },
+
     {
       "id": "buildings-3d",
       "type": "fill-extrusion",
@@ -162,29 +191,6 @@
         "fill-extrusion-base": 0,
         "fill-extrusion-color": "#ffff00",
         "fill-extrusion-opacity": 0.98
-      }
-    },
-    {
-      "id": "cell-towers",
-      "type": "fill-extrusion",
-      "source": "cell_towers",
-      "minzoom": 13,
-      "source-layer": "cell_towers_view",
-      "paint": {
-        "fill-extrusion-height": 0,
-        "fill-extrusion-base": 0,
-        "fill-extrusion-color": [
-          "case",
-          [
-            "any",
-            ["==", ["get", "ups"], true],
-            ["==", ["get", "ups"], "true"],
-            ["==", ["get", "ups"], 1]
-          ],
-          "#22c55e",
-          "#2563eb"
-        ],
-        "fill-extrusion-opacity": 0.9
       }
     }
   ]

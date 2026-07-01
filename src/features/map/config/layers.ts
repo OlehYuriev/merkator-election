@@ -17,6 +17,6 @@ export const SENSORS_HIGHLIGHT_LAYER_ID = "sensors-highlight";
 export const DEFAULT_LAYER_VISIBILITY: LayerVisibility = {
   buildings: true,
   roads: true,
-  cellTowers: true,
-  sensors: true,
+  cellTowers: false,
+  sensors: false,
 };

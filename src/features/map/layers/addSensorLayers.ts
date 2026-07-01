@@ -14,33 +14,28 @@ const STREET_LIGHT_YELLOW = "street-light_yellow";
 const STREET_LIGHT_GREEN = "street-light_green";
 
 export async function loadSensorIcons(map: Map) {
-  console.log("Starting async image load...");
-  const active = await loadCustomIconManual(
-    `${MAP_SERVER_URL}/street-light_green.svg`,
-  );
-  const inactive = await loadCustomIconManual(
-    `${MAP_SERVER_URL}/street-light_blue.svg`,
-  );
-  const highlight = await loadCustomIconManual(
-    `${MAP_SERVER_URL}/street-light_yellow.svg`,
-  );
+  if (!map) return;
+  await new Promise<void>((resolve) => {
+    if (map.isStyleLoaded()) {
+      resolve();
+    } else {
+      map.once("style.load", () => resolve());
+    }
+  });
+  const [active, inactive, highlight, broken] = await Promise.all([
+    loadCustomIconManual(`${MAP_SERVER_URL}/street-light_green.svg`),
+    loadCustomIconManual(`${MAP_SERVER_URL}/street-light_blue.svg`),
+    loadCustomIconManual(`${MAP_SERVER_URL}/street-light_yellow.svg`),
+    loadCustomIconManual(`${MAP_SERVER_URL}/street-light_read.svg`),
+  ]);
 
-  const broken = await loadCustomIconManual(
-    `${MAP_SERVER_URL}/street-light_read.svg`,
-  );
-
-  if (!map.hasImage(STREET_LIGHT_BLUE)) {
-    map.addImage(STREET_LIGHT_BLUE, inactive);
-  }
-  if (!map.hasImage(STREET_LIGHT_GREEN)) {
+  if (!map.hasImage(STREET_LIGHT_GREEN))
     map.addImage(STREET_LIGHT_GREEN, active);
-  }
-  if (!map.hasImage(STREET_LIGHT_YELLOW)) {
+  if (!map.hasImage(STREET_LIGHT_BLUE))
+    map.addImage(STREET_LIGHT_BLUE, inactive);
+  if (!map.hasImage(STREET_LIGHT_YELLOW))
     map.addImage(STREET_LIGHT_YELLOW, highlight);
-  }
-  if (!map.hasImage(STREET_LIGHT_READ)) {
-    map.addImage(STREET_LIGHT_READ, broken);
-  }
+  if (!map.hasImage(STREET_LIGHT_READ)) map.addImage(STREET_LIGHT_READ, broken);
 }
 type SensorLayoutConfig = {
   minZoom: number;
@@ -100,7 +95,7 @@ const configSensors: SensorLayoutConfig = {
   "icon-anchor": "bottom",
 };
 
-export async function addSensorsLayers(map: Map) {
+export async function addSensorsLayers(map: Map, visible: boolean) {
   await loadSensorIcons(map);
   if (!map.getLayer(SENSORS_CORE_LAYER_ID)) {
     map.addLayer({
@@ -149,4 +144,9 @@ export async function addSensorsLayers(map: Map) {
       },
     });
   }
+
+  const v = visible ? "visible" : "none";
+
+  map.setLayoutProperty(SENSORS_CORE_LAYER_ID, "visibility", v);
+  map.setLayoutProperty(SENSORS_HIGHLIGHT_LAYER_ID, "visibility", v);
 }

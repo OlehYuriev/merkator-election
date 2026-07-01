@@ -21,8 +21,8 @@ export function applyLayerVisibility(
 ) {
   const areBuildingsVisible = layerVisibility?.buildings !== false;
   const areRoadsVisible = layerVisibility?.roads !== false;
-  const areCellTowersVisible = layerVisibility?.cellTowers !== false;
-  const areSensorsVisible = layerVisibility?.sensors !== false;
+  // const areCellTowersVisible = layerVisibility?.cellTowers !== false;
+  // const areSensorsVisible = layerVisibility?.sensors !== false;
 
   setLayerVisibility(map, BUILDINGS_LAYER_ID, areBuildingsVisible);
   setLayerVisibility(map, BUILDINGS_HIGHLIGHT_LAYER_ID, areBuildingsVisible);
@@ -31,10 +31,28 @@ export function applyLayerVisibility(
   setLayerVisibility(map, ROADS_CASING_LAYER_ID, areRoadsVisible);
   setLayerVisibility(map, ROADS_HIGHLIGHT_LAYER_ID, areRoadsVisible);
 
-  setLayerVisibility(map, CELL_TOWERS_LAYER_ID, areCellTowersVisible);
-  setLayerVisibility(map, CELL_TOWERS_HIGHLIGHT_LAYER_ID, areCellTowersVisible);
-  setLayerVisibility(map, CELL_TOWERS_ICON_LAYER_ID, areCellTowersVisible);
+  // setLayerVisibility(map, CELL_TOWERS_LAYER_ID, areCellTowersVisible);
+  // setLayerVisibility(map, CELL_TOWERS_HIGHLIGHT_LAYER_ID, areCellTowersVisible);
+  // setLayerVisibility(map, CELL_TOWERS_ICON_LAYER_ID, areCellTowersVisible);
 
-  setLayerVisibility(map, SENSORS_CORE_LAYER_ID, areSensorsVisible);
-  setLayerVisibility(map, SENSORS_HIGHLIGHT_LAYER_ID, areSensorsVisible);
+  // setLayerVisibility(map, SENSORS_CORE_LAYER_ID, areSensorsVisible);
+  // setLayerVisibility(map, SENSORS_HIGHLIGHT_LAYER_ID, areSensorsVisible);
+}
+
+type LayerGroupConfig = {
+  enabled: boolean;
+  ids: string[];
+  ensure?: (map: Map, visible: boolean) => void;
+};
+
+export function applyLayerGroup(map: Map, config: LayerGroupConfig) {
+  config.ensure?.(map, config.enabled);
+
+  const visibility = config.enabled ? "visible" : "none";
+
+  for (const id of config.ids) {
+    if (!map.getLayer(id)) continue;
+
+    map.setLayoutProperty(id, "visibility", visibility);
+  }
 }

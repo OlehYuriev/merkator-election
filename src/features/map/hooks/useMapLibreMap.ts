@@ -4,15 +4,11 @@ import maplibregl from "maplibre-gl";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import { DEFAULT_MAP_OPTIONS } from "../config";
-import {
-  addTerrain,
-  flyToAndFindFeature,
-  lngLatToTile,
-  loadCellTowerIcons,
-} from "../lib";
+import { flyToAndFindFeature, lngLatToTile } from "../lib";
 import { createMapClickHandler, updateMapCursorOnHover } from "../lib/events";
-import { addCellTowersLayers, addSensorsLayers } from "../layers";
 import type { LayerVisibility } from "../components/Map/constants/visibleLayers";
+import { applyLayerGroup, applyLayerVisibility } from "../layers/applyFilters";
+import { LAYER_GROUPS } from "../layers";
 
 import { useSelectedFeature } from "./useSelectedFeature";
 import { useMapFilters } from "./useMapFilters";
@@ -123,13 +119,9 @@ export const useMapLibreMap = ({
     map.on("click", handleMapClick);
     map.on("mousemove", handleMapMouseMove);
 
-    map.once("load", async () => {
+    map.once("style.load", async () => {
       try {
-        addTerrain(map);
-        loadCellTowerIcons(map);
-        addCellTowersLayers(map);
-
-        addSensorsLayers(map);
+        // addTerrain(map);
       } catch (error) {
         console.error(
           "CRITICAL CATCH:",
@@ -153,10 +145,42 @@ export const useMapLibreMap = ({
     selectedRoadFeatureRef,
   ]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (!map.isStyleLoaded()) return;
+    applyLayerVisibility(map, layerVisibility);
+    const handleStyleData = () => {
+      applyLayerVisibility(map, layerVisibility);
+    };
+    map.on("styledata", handleStyleData);
+    map.on("idle", handleStyleData);
+    return () => {
+      map.off("styledata", handleStyleData);
+      map.off("idle", handleStyleData);
+    };
+  }, [layerVisibility, mapRef]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const run = () => {
+      for (const layer of LAYER_GROUPS) {
+        applyLayerGroup(map, {
+          enabled: layerVisibility[layer.key],
+          ids: layer.ids,
+          ensure: layer.ensure,
+        });
+      }
+    };
+
+    run();
+  }, [layerVisibility]);
+
   useMapFilters({
     mapRef,
     filters,
-    layerVisibility,
   });
 
   return {

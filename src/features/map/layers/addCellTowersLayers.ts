@@ -2,8 +2,10 @@ import type { LayerSpecification, Map } from "maplibre-gl";
 
 import {
   CELL_TOWERS_HIGHLIGHT_LAYER_ID,
+  CELL_TOWERS_ICON_LAYER_ID,
   EMPTY_HIGHLIGHT_FILTER,
 } from "../config";
+import { loadCellTowerIcons } from "../lib";
 
 const cellTowerLayout: LayerSpecification["layout"] = {
   "icon-size": [
@@ -36,9 +38,10 @@ const cellTowerLayout: LayerSpecification["layout"] = {
 
 const MIN_ZOOM = 13;
 
-export const addCellTowersLayers = (map: Map) => {
+export const addCellTowersLayers = async (map: Map, visible: boolean) => {
+  await loadCellTowerIcons(map);
   map.addLayer({
-    id: "cell-towers-icon",
+    id: CELL_TOWERS_ICON_LAYER_ID,
     type: "symbol",
     source: "cell_towers",
     "source-layer": "cell_towers_view",
@@ -61,7 +64,7 @@ export const addCellTowersLayers = (map: Map) => {
     },
   });
   map.addLayer({
-    id: "cell-towers-highlight",
+    id: CELL_TOWERS_HIGHLIGHT_LAYER_ID,
     type: "symbol",
     source: "cell_towers",
     minzoom: MIN_ZOOM,
@@ -76,4 +79,8 @@ export const addCellTowersLayers = (map: Map) => {
   if (map.getLayer(CELL_TOWERS_HIGHLIGHT_LAYER_ID)) {
     map.setFilter(CELL_TOWERS_HIGHLIGHT_LAYER_ID, EMPTY_HIGHLIGHT_FILTER);
   }
+  const v = visible ? "visible" : "none";
+
+  map.setLayoutProperty(CELL_TOWERS_ICON_LAYER_ID, "visibility", v);
+  map.setLayoutProperty(CELL_TOWERS_HIGHLIGHT_LAYER_ID, "visibility", v);
 };

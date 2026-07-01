@@ -57,14 +57,51 @@ export const FIELD_LABELS = {
 export type FeatureField = keyof typeof FIELD_LABELS;
 
 export const BUILDING_TYPE_LABELS = {
+  // 🏠 Житлові будинки
   apartments: "Багатоквартирний будинок",
   house: "Приватний будинок",
-  hotel: "Готель",
   residential: "Житлова будівля",
+  detached: "Окремий будинок",
+  semidetached_house: "Таунхаус / дуплекс",
+  dormitory: "Гуртожиток",
+
+  // 🏢 Комерційні / офіси
   commercial: "Комерційна будівля",
-  industrial: "Промислова будівля",
-  retail: "Торгова будівля",
   office: "Офісна будівля",
+  retail: "Торгова будівля",
+  hotel: "Готель",
+
+  // 🏭 Інфраструктура / промисловість
+  industrial: "Промислова будівля",
+  warehouse: "Склад",
+  factory: "Виробниче підприємство",
+  power_plant: "Електростанція",
+  substation: "Підстанція",
+  utilities: "Комунальна інфраструктура",
+  water_tower: "Водонапірна башта",
+
+  // 🏛 Адміністративні установи
+  government: "Адміністративна будівля",
+  civic: "Громадська установа",
+  hospital: "Лікарня",
+  school: "Школа",
+  university: "Університет",
+  fire_station: "Пожежна частина",
+  police: "Поліція",
+
+  // ⛪ Релігійні будівлі
+  church: "Церква",
+  temple: "Храм",
+  mosque: "Мечеть",
+  synagogue: "Синагога",
+  monastery: "Монастир",
+
+  // ⚽ Спорт / публічні простори
+  stadium: "Стадіон",
+  sports_hall: "Спортивна зала",
+  sports_centre: "Спортивний центр",
+
+  // ❓ fallback
   yes: "Будівля",
 } as const;
 
