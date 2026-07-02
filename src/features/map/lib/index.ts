@@ -8,4 +8,4 @@ export * from "./refreshVectorTiles";
 export * from "./findRenderedBuildingFeatureByOsmId";
 export * from "./waitForSourceLoaded";
 export * from "./flyToAndFindFeature";
-export * from "./addTerrain";
+export * from "./waitForSourceLoaded";

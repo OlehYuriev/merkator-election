@@ -4,10 +4,9 @@ import maplibregl from "maplibre-gl";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import { DEFAULT_MAP_OPTIONS } from "../config";
-import { flyToAndFindFeature, lngLatToTile } from "../lib";
+import { applyLayerGroup, flyToAndFindFeature, lngLatToTile } from "../lib";
 import { createMapClickHandler, updateMapCursorOnHover } from "../lib/events";
 import type { LayerVisibility } from "../components/Map/constants/visibleLayers";
-import { applyLayerGroup, applyLayerVisibility } from "../layers/applyFilters";
 import { LAYER_GROUPS } from "../layers";
 
 import { useSelectedFeature } from "./useSelectedFeature";
@@ -119,17 +118,6 @@ export const useMapLibreMap = ({
     map.on("click", handleMapClick);
     map.on("mousemove", handleMapMouseMove);
 
-    map.once("style.load", async () => {
-      try {
-        // addTerrain(map);
-      } catch (error) {
-        console.error(
-          "CRITICAL CATCH:",
-          error instanceof Error ? error.message : error,
-        );
-      }
-    });
-
     return () => {
       map.off("click", handleMapClick);
       map.off("mousemove", handleMapMouseMove);
@@ -144,22 +132,6 @@ export const useMapLibreMap = ({
     selectedCellTowerFeatureRef,
     selectedRoadFeatureRef,
   ]);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-    if (!map.isStyleLoaded()) return;
-    applyLayerVisibility(map, layerVisibility);
-    const handleStyleData = () => {
-      applyLayerVisibility(map, layerVisibility);
-    };
-    map.on("styledata", handleStyleData);
-    map.on("idle", handleStyleData);
-    return () => {
-      map.off("styledata", handleStyleData);
-      map.off("idle", handleStyleData);
-    };
-  }, [layerVisibility, mapRef]);
 
   useEffect(() => {
     const map = mapRef.current;

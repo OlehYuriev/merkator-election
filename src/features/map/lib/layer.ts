@@ -1,17 +1,22 @@
 import type { FilterSpecification, Map } from "maplibre-gl";
 
-export const setLayerVisibility = (
-  map: Map,
-  layerId: string,
-  isVisible: boolean,
-) => {
-  if (!map.getLayer(layerId)) {
-    console.warn(`Layer "${layerId}" not found in the map style.`);
-    return;
-  }
-  map.setLayoutProperty(layerId, "visibility", isVisible ? "visible" : "none");
+type LayerGroupConfig = {
+  enabled: boolean;
+  ids: string[];
+  ensure?: ((map: Map, visible: boolean) => void) | null;
 };
 
+export function applyLayerGroup(map: Map, config: LayerGroupConfig) {
+  config.ensure?.(map, config.enabled);
+
+  const visibility = config.enabled ? "visible" : "none";
+
+  for (const id of config.ids) {
+    if (!map.getLayer(id)) continue;
+
+    map.setLayoutProperty(id, "visibility", visibility);
+  }
+}
 export const setLayerFilter = (
   map: Map,
   layerId: string,

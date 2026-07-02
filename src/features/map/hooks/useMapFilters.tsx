@@ -19,34 +19,14 @@ export const useMapFilters = ({ mapRef, filters }: UseMapFiltersProps) => {
       if (!map.isStyleLoaded()) return;
 
       applyLayerFilters(map, filters);
-
-      // const areBuildingsVisible = layerVisibility?.buildings !== false;
-      // const areRoadsVisible = layerVisibility?.roads !== false;
-      // const areCellTowersVisible = layerVisibility?.cellTowers !== false;
-      // const areSensorsVisible = layerVisibility?.sensors !== false;
-
-      // applyHighlightFilters({
-      //   map,
-      //   filters,
-      //   areBuildingsVisible,
-      //   areRoadsVisible,
-      //   areCellTowersVisible,
-      //   selectedBuildingOsmIdRef,
-      //   selectedRoadFeatureRef,
-      //   selectedCellTowerFeatureRef,
-      // });
     };
 
     applyFilters();
 
-    const handleStyleData = () => {
-      applyFilters();
-    };
-
-    map.on("idle", handleStyleData);
+    map.on("idle", applyFilters);
 
     return () => {
-      map.off("idle", handleStyleData);
+      map.off("idle", applyFilters);
     };
   }, [filters, mapRef]);
 };

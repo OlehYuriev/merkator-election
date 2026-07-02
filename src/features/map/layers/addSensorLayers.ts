@@ -7,6 +7,7 @@ import {
   SENSORS_SOURCE_ID,
 } from "../config";
 import { loadCustomIconManual } from "../services";
+import { waitForStyleLoaded } from "../lib/waitForStyleLoaded";
 
 const STREET_LIGHT_BLUE = "street-light_blue";
 const STREET_LIGHT_READ = "street-light_read";
@@ -15,13 +16,8 @@ const STREET_LIGHT_GREEN = "street-light_green";
 
 export async function loadSensorIcons(map: Map) {
   if (!map) return;
-  await new Promise<void>((resolve) => {
-    if (map.isStyleLoaded()) {
-      resolve();
-    } else {
-      map.once("style.load", () => resolve());
-    }
-  });
+  await waitForStyleLoaded(map);
+
   const [active, inactive, highlight, broken] = await Promise.all([
     loadCustomIconManual(`${MAP_SERVER_URL}/street-light_green.svg`),
     loadCustomIconManual(`${MAP_SERVER_URL}/street-light_blue.svg`),

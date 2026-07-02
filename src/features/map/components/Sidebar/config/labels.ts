@@ -72,6 +72,7 @@ export const BUILDING_TYPE_LABELS = {
   hotel: "Готель",
 
   // 🏭 Інфраструктура / промисловість
+  train_station: "Залізничний вокзал",
   industrial: "Промислова будівля",
   warehouse: "Склад",
   factory: "Виробниче підприємство",
@@ -79,6 +80,7 @@ export const BUILDING_TYPE_LABELS = {
   substation: "Підстанція",
   utilities: "Комунальна інфраструктура",
   water_tower: "Водонапірна башта",
+  ruins: "Зруйнована",
 
   // 🏛 Адміністративні установи
   government: "Адміністративна будівля",

@@ -3,14 +3,11 @@ import type { Map } from "maplibre-gl";
 import { MAP_SERVER_URL } from "../config";
 import { loadCustomIconManual } from "../services";
 
+import { waitForStyleLoaded } from "./waitForStyleLoaded";
+
 export async function loadCellTowerIcons(map: Map) {
-  await new Promise<void>((resolve) => {
-    if (map.isStyleLoaded()) {
-      resolve();
-    } else {
-      map.once("style.load", () => resolve());
-    }
-  });
+  await waitForStyleLoaded(map);
+
   const green = await loadCustomIconManual(
     `${MAP_SERVER_URL}/vishka_green.svg`,
   );
