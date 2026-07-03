@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { Button } from "../Button";
 
 import styles from "./Drawer.module.css";
@@ -8,6 +10,7 @@ type Props = {
   onClose: () => void;
   children: React.ReactNode;
   position?: "left" | "right";
+  width?: CSSProperties["width"];
 };
 
 export function Drawer({
@@ -16,10 +19,12 @@ export function Drawer({
   children,
   title,
   position = "left",
+  width = "520px",
 }: Props) {
   return (
     <aside
       className={`${styles.drawer}   ${styles[position]} ${open ? styles.open : ""}`}
+      style={{ width }}
     >
       {open && (
         <>

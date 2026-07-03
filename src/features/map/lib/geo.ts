@@ -1,6 +1,7 @@
+import type { Map, MapGeoJSONFeature, LngLatLike } from "maplibre-gl";
+
 import type { SearchMapObject } from "@/shared/types/map";
 import type { ApiTile, Coordinates } from "@/shared/types/geometry";
-
 export const lngLatToTile = (lngLat: Coordinates, zoom: number): ApiTile => {
   const z = Math.floor(zoom);
   const latRad = (lngLat.lat * Math.PI) / 180;
@@ -70,3 +71,38 @@ export const getSearchResultCoordinates = (
 
   return null;
 };
+
+export function focusFeature(map: Map, feature: MapGeoJSONFeature) {
+  let center: LngLatLike | undefined;
+
+  switch (feature.geometry.type) {
+    case "Point": {
+      const coords = feature.geometry.coordinates;
+      if (isLngLat(coords)) center = coords;
+      break;
+    }
+
+    case "LineString": {
+      const coords = feature.geometry.coordinates;
+      const mid = coords[Math.floor(coords.length / 2)];
+      if (isLngLat(mid)) center = mid;
+      break;
+    }
+
+    case "Polygon": {
+      const first = feature.geometry.coordinates[0]?.[0];
+      if (isLngLat(first)) center = first;
+      break;
+    }
+
+    default:
+      return;
+  }
+
+  if (!center) return;
+
+  map.flyTo({
+    center,
+    zoom: Math.max(map.getZoom(), 16),
+  });
+}

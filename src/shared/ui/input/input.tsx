@@ -1,12 +1,12 @@
 import { forwardRef, useState } from "react";
 import type { InputHTMLAttributes } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
 import { Field } from "../Field";
 
 import styles from "./Input.module.css";
 
 import sizesStyle from "@/app/styles/sizes.module.css";
-import { EyeICon, EyeOff } from "@/shared/icons/eye";
 import type { InputVariant, Size } from "@/shared/types/ui";
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
@@ -61,11 +61,7 @@ export const Input = forwardRef<HTMLInputElement, Props>(
               onClick={() => setShowPassword((s) => !s)}
               className={styles.eyeButton}
             >
-              {showPassword ? (
-                <EyeOff className={styles.eyeIcon} />
-              ) : (
-                <EyeICon className={styles.eyeIcon} />
-              )}
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           )}
         </div>

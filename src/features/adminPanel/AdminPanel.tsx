@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Lock, LockOpen } from "lucide-react";
 import { useState } from "react";
 
 import style from "./AdminPanel.module.css";
@@ -15,6 +15,8 @@ const data: User[] = [
     email: "oleg@example.com",
     role: "admin",
     layers: ["roads", "buildings", "lights", "towers"],
+    additionalPermissions: ["read", "edit"],
+    lock: true,
   },
   {
     id: 2,
@@ -22,6 +24,8 @@ const data: User[] = [
     email: "ivan@example.com",
     role: "user",
     layers: ["roads", "buildings"],
+    additionalPermissions: ["read"],
+    lock: true,
   },
   {
     id: 3,
@@ -29,6 +33,8 @@ const data: User[] = [
     email: "maria@example.com",
     role: "admin",
     layers: ["lights", "towers"],
+    additionalPermissions: ["edit"],
+    lock: true,
   },
   {
     id: 4,
@@ -36,6 +42,8 @@ const data: User[] = [
     email: "petro@example.com",
     role: "operator",
     layers: ["roads"],
+    additionalPermissions: [],
+    lock: false,
   },
   {
     id: 5,
@@ -43,6 +51,8 @@ const data: User[] = [
     email: "anna@example.com",
     role: "manager",
     layers: ["buildings", "lights"],
+    additionalPermissions: [],
+    lock: false,
   },
 ];
 export function AdminPanel() {
@@ -116,8 +126,12 @@ export function AdminPanel() {
                 <Pencil size={16} />
               </Button>
 
-              <Button variant="cancel" size="xs">
-                <Trash2 size={16} />
+              <Button
+                variant={user.lock ? "confirm" : "cancel"}
+                size="xs"
+                title={user.lock ? "Розблокувати" : "Заблокувати"}
+              >
+                {user.lock ? <LockOpen size={16} /> : <Lock size={16} />}
               </Button>
             </div>
           </li>

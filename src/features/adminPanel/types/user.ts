@@ -4,4 +4,6 @@ export type User = {
   email: string;
   role: string;
   layers: string[];
+  additionalPermissions: string[];
+  lock: boolean;
 };

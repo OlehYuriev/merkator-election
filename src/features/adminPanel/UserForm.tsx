@@ -27,6 +27,11 @@ const layerOptions = [
   { value: "towers", label: "Вишки" },
 ];
 
+const additionalPermissionsOptions = [
+  { value: "read", label: "Читання" },
+  { value: "edit", label: "Редагування" },
+];
+
 export function UserForm({ user, onBack }: Props) {
   const isEdit = !!user;
 
@@ -38,6 +43,7 @@ export function UserForm({ user, onBack }: Props) {
       email: "",
       role: "admin",
       layers: [],
+      additionalPermissions: [],
     },
   });
 
@@ -54,6 +60,7 @@ export function UserForm({ user, onBack }: Props) {
         email: user.email,
         role: user.role,
         layers: user.layers ?? [],
+        additionalPermissions: user.additionalPermissions ?? [],
       });
     } else {
       reset({
@@ -61,6 +68,7 @@ export function UserForm({ user, onBack }: Props) {
         email: "",
         role: "admin",
         layers: [],
+        additionalPermissions: [],
       });
     }
   }, [user, reset]);
@@ -76,7 +84,7 @@ export function UserForm({ user, onBack }: Props) {
       </h3>
 
       <Form methods={methods} onSubmit={submit}>
-        <RHFSelectField name="role" options={roleOptions} label="Роль" />
+        <RHFSelectField name="role" options={roleOptions} label="Групи" />
 
         <RHFInput name="login" placeholder="Логін" size="md" label="Логін" />
 
@@ -89,6 +97,18 @@ export function UserForm({ user, onBack }: Props) {
           Шари
         </h4>
         <RHFCheckboxGroup name="layers" options={layerOptions} />
+        <h4
+          style={{
+            marginBottom: 8,
+            marginTop: 16,
+          }}
+        >
+          Додаткові права
+        </h4>
+        <RHFCheckboxGroup
+          name="additionalPermissions"
+          options={additionalPermissionsOptions}
+        />
         <div
           style={{
             display: "flex",

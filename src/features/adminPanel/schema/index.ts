@@ -5,6 +5,7 @@ export const userSchema = z.object({
   email: z.email("Email обов'язковий!"),
   role: z.string().min(1, "Роль обов'язкова!"),
   layers: z.array(z.string()),
+  additionalPermissions: z.array(z.string()),
 });
 
 export type UserFormData = z.infer<typeof userSchema>;

@@ -24,7 +24,7 @@ export function UserMenu() {
   const { logout } = useAuth();
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
-
+  const title = activePanel === "profile" ? "Профіль" : "Адмін панель";
   useClickOutside(menuRef, () => {
     setIsMenuOpen(false);
     setActivePanel(null);
@@ -82,16 +82,11 @@ export function UserMenu() {
       )}
 
       <Drawer
-        title={
-          activePanel === "profile"
-            ? "Профіль"
-            : activePanel === "admin"
-              ? "Адмін панель"
-              : ""
-        }
+        title={title}
         open={!!activePanel}
         onClose={() => setActivePanel(null)}
         position="right"
+        width={activePanel === "admin" ? "50%" : undefined}
       >
         {activePanel === "profile" && <Profile />}
         {activePanel === "admin" && <AdminPanel />}

@@ -34,18 +34,21 @@ export function ProfilePassword() {
       <Form methods={methods} onSubmit={onSubmit}>
         <RHFInput
           name="currentPassword"
+          type="password"
           placeholder="Поточний пароль"
           size="md"
           label="Поточний пароль"
         />
         <RHFInput
           name="newPassword"
+          type="password"
           placeholder="Новий пароль"
           size="md"
           label="Новий пароль"
         />
         <RHFInput
           name="confirmPassword"
+          type="password"
           placeholder="Повторіть пароль"
           label="Повторіть пароль"
           size="md"

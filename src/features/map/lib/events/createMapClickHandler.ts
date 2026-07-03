@@ -1,6 +1,6 @@
 import type { MapMouseEvent, Map } from "maplibre-gl";
 
-import { lngLatToTile } from "../geo";
+import { focusFeature, lngLatToTile } from "../geo";
 import {
   getBuildingFeatureAtPoint,
   getCellTowerFeatureAtPoint,
@@ -55,7 +55,7 @@ export function createMapClickHandler(deps: Dependencies) {
         selectedBuildingOsmIdRef,
         selectedRoadFeatureRef,
       });
-
+      focusFeature(map, cellTowerFeature);
       onFeatureClickRef.current?.({
         type: "cellTower",
         id: getFeatureIdentifier(cellTowerFeature),
@@ -74,7 +74,7 @@ export function createMapClickHandler(deps: Dependencies) {
         selectedBuildingOsmIdRef,
         selectedRoadFeatureRef,
       });
-
+      focusFeature(map, sensorFeature);
       onFeatureClickRef.current?.({
         type: SENSORS_SOURCE_ID,
         id: getFeatureIdentifier(sensorFeature),
@@ -96,7 +96,7 @@ export function createMapClickHandler(deps: Dependencies) {
         selectedBuildingOsmIdRef,
         selectedRoadFeatureRef,
       });
-
+      focusFeature(map, buildingFeature);
       onFeatureClickRef.current?.({
         type: "building",
         id: getFeatureIdentifier(buildingFeature),
@@ -117,6 +117,8 @@ export function createMapClickHandler(deps: Dependencies) {
         selectedBuildingOsmIdRef,
         selectedRoadFeatureRef,
       });
+
+      focusFeature(map, roadFeature);
       onFeatureClickRef.current?.({
         type: "road",
         id: getFeatureIdentifier(roadFeature),
