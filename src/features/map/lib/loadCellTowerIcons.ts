@@ -8,12 +8,10 @@ import { waitForStyleLoaded } from "./waitForStyleLoaded";
 export async function loadCellTowerIcons(map: Map) {
   await waitForStyleLoaded(map);
 
-  const green = await loadCustomIconManual(
-    `${MAP_SERVER_URL}/vishka_green.svg`,
-  );
-  const blue = await loadCustomIconManual(`${MAP_SERVER_URL}/vishka_blue.svg`);
+  const green = await loadCustomIconManual(`${MAP_SERVER_URL}vishka_green.svg`);
+  const blue = await loadCustomIconManual(`${MAP_SERVER_URL}vishka_blue.svg`);
   const yellow = await loadCustomIconManual(
-    `${MAP_SERVER_URL}/vishka_yellow.svg`,
+    `${MAP_SERVER_URL}vishka_yellow.svg`,
   );
 
   if (!map.hasImage("vishka_green")) {

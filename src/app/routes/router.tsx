@@ -10,27 +10,32 @@ import {
 import { PublicRoute } from "./PublicRoute";
 import { paths } from "./config/paths";
 
-export const router = createBrowserRouter([
+export const router = createBrowserRouter(
+  [
+    {
+      element: <PublicRoute />,
+      children: [
+        {
+          element: <AuthLayoutRoute />,
+          children: [{ path: paths.auth.login, element: <LoginRoute /> }],
+        },
+      ],
+    },
+    {
+      element: <ProtectedRoute />,
+      children: [
+        {
+          element: <AppLayoutRoute />,
+          children: [{ index: true, element: <MapPageRoute /> }],
+        },
+      ],
+    },
+    {
+      path: "*",
+      element: <Navigate to={paths.home} replace />,
+    },
+  ],
   {
-    element: <PublicRoute />,
-    children: [
-      {
-        element: <AuthLayoutRoute />,
-        children: [{ path: paths.auth.login, element: <LoginRoute /> }],
-      },
-    ],
+    basename: import.meta.env.BASE_URL,
   },
-  {
-    element: <ProtectedRoute />,
-    children: [
-      {
-        element: <AppLayoutRoute />,
-        children: [{ index: true, element: <MapPageRoute /> }],
-      },
-    ],
-  },
-  {
-    path: "*",
-    element: <Navigate to={paths.home} replace />,
-  },
-]);
+);

@@ -19,10 +19,10 @@ export async function loadSensorIcons(map: Map) {
   await waitForStyleLoaded(map);
 
   const [active, inactive, highlight, broken] = await Promise.all([
-    loadCustomIconManual(`${MAP_SERVER_URL}/street-light_green.svg`),
-    loadCustomIconManual(`${MAP_SERVER_URL}/street-light_blue.svg`),
-    loadCustomIconManual(`${MAP_SERVER_URL}/street-light_yellow.svg`),
-    loadCustomIconManual(`${MAP_SERVER_URL}/street-light_read.svg`),
+    loadCustomIconManual(`${MAP_SERVER_URL}street-light_green.svg`),
+    loadCustomIconManual(`${MAP_SERVER_URL}street-light_blue.svg`),
+    loadCustomIconManual(`${MAP_SERVER_URL}street-light_yellow.svg`),
+    loadCustomIconManual(`${MAP_SERVER_URL}street-light_read.svg`),
   ]);
 
   if (!map.hasImage(STREET_LIGHT_GREEN))
