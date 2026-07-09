@@ -1,6 +1,8 @@
 import type { Feature } from "geojson";
 
 export type FeatureType = "road" | "building" | "cellTower" | "sensor";
+// | "administrativeBoundary";
+
 export type ApiTile = {
   x: number;
   y: number;

@@ -1,7 +1,5 @@
 import { useState } from "react";
 
-import type { LayerVisibility } from "../Map/constants/visibleLayers";
-
 import { CommonLayerSettings } from "./CommonLayerSettings";
 import { RoadsFilters } from "./RoadsFilters";
 import { BuildingsFilters } from "./BuildingsFilters";
@@ -10,19 +8,27 @@ import styles from "./Filters.module.css";
 import { SensorsFilters } from "./SensorFilter";
 
 import { Button } from "@/shared/ui/Button";
-import type { Filters, FilterType } from "@/shared/types";
+import type {
+  Filters,
+  FilterType,
+  LayerType,
+  LayerVisibility,
+} from "@/shared/types";
 
 const FILTER_TYPES = [
   { value: "buildings", label: "Будинки" },
   { value: "roads", label: "Дороги" },
   { value: "cellTowers", label: "Башні зв'язку" },
   { value: "sensors", label: "Ліхтарі" },
+  { value: "region", label: "Область" },
+  { value: "district", label: "Район" },
+  { value: "communities", label: "Громади" },
 ] as const;
 
 type FilterProps = {
-  activeFilterType: FilterType;
+  activeFilterType: LayerType;
   filters: Filters;
-  onActiveFilterTypeChange: (type: FilterType) => void;
+  onActiveFilterTypeChange: (type: LayerType) => void;
   onChange: (filters: Filters) => void;
   onReset: () => void;
   layerVisibility: LayerVisibility;
@@ -149,6 +155,7 @@ const Filter = ({
               onChange={(e) => handleChange(e, activeFilterType)}
             />
           )}
+
           <Button onClick={onReset} style={{ width: "100%" }}>
             Скинути фільтри
           </Button>

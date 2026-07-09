@@ -9,9 +9,9 @@ import { DEFAULT_LAYER_VISIBILITY, SENSORS_SOURCE_ID } from "../../config";
 import { DEFAULT_FILTERS } from "./constants/filters";
 import styles from "./MapContainer.module.css";
 
-import type { FilterType } from "@/shared/types/filters";
 import type { SelectedFeature } from "@/shared/types/geometry";
 import type { SearchMapObject } from "@/shared/types/map";
+import type { LayerType } from "@/shared/types";
 
 const MapContainer = () => {
   const [selectedFeature, setSelectedFeature] =
@@ -26,8 +26,11 @@ const MapContainer = () => {
     DEFAULT_LAYER_VISIBILITY,
   );
   const [activeFilterType, setActiveFilterType] =
-    useState<FilterType>("buildings");
+    useState<LayerType>("buildings");
 
+  useEffect(() => {
+    console.log("Selected feature:", activeFilterType);
+  }, [activeFilterType]);
   const handleFeatureClick = useCallback(
     (selectedItem: SelectedFeature | null) => {
       setSelectedFeature(selectedItem);

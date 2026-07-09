@@ -1,4 +1,4 @@
-import type { LayerVisibility } from "../components/Map/constants/visibleLayers";
+import type { LayerVisibility } from "@/shared/types";
 
 export const BUILDINGS_LAYER_ID = "buildings-3d";
 export const BUILDINGS_HIGHLIGHT_LAYER_ID = "buildings-3d-highlight";
@@ -19,4 +19,7 @@ export const DEFAULT_LAYER_VISIBILITY: LayerVisibility = {
   roads: true,
   cellTowers: false,
   sensors: false,
+  district: false,
+  communities: false,
+  region: false,
 };

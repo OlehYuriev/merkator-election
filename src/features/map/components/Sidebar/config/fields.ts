@@ -37,6 +37,7 @@ export const FEATURE_MAIN_FIELDS = {
     "is_working",
   ],
   sensor: ["external_id", "id", "status", "name", "sensor_type", "lux"],
+  administrativeBoundary: ["osm_id", "name"],
 } as const;
 
 export const EDITABLE_FIELDS_BY_TYPE: Record<FeatureType, string[]> = {

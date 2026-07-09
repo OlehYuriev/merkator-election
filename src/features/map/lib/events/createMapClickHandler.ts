@@ -128,7 +128,21 @@ export function createMapClickHandler(deps: Dependencies) {
 
       return;
     }
+    // const boundaryFeature = map
+    //   .queryRenderedFeatures(event.point)
+    //   .find((feature) => feature.layer.id.startsWith("oblast-boundary-fill-"));
 
+    // if (boundaryFeature) {
+    //   console.log(boundaryFeature);
+    //   console.log(boundaryFeature.properties);
+    //   onFeatureClickRef.current?.({
+    //     type: "administrativeBoundary",
+    //     id: getFeatureIdentifier(boundaryFeature),
+    //     feature: boundaryFeature,
+    //     tile,
+    //   });
+    //   return;
+    // }
     clearSelectedFeature();
     onFeatureClickRef.current?.(null);
   };

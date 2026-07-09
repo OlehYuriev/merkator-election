@@ -3,14 +3,14 @@ import type { UpdateFeatureFieldParams } from "@/shared/types";
 
 const API_BASE_URL = "http://100.96.69.118";
 
+type VectorFeatureType = "road" | "building" | "cellTower";
+
 const UPDATE_ENDPOINTS = {
   building: (osmId: string) =>
     `${API_BASE_URL}/api/v1/building/update/${osmId}`,
   road: (osmId: string) => `${API_BASE_URL}/api/v1/road/update/${osmId}`,
   cellTower: (osmId: string) =>
     `${API_BASE_URL}/api/v1/cell-tower/update/${osmId}`,
-  sensor: (osmId: string) =>
-    `${API_BASE_URL}/api/v1/street-lamp/update/${osmId}`,
 };
 
 export const updateFeatureField = async ({
@@ -20,7 +20,7 @@ export const updateFeatureField = async ({
   value,
   tile,
 }: UpdateFeatureFieldParams) => {
-  const createEndpoint = UPDATE_ENDPOINTS[featureType];
+  const createEndpoint = UPDATE_ENDPOINTS[featureType as VectorFeatureType];
 
   if (!createEndpoint) {
     throw new Error(`Unsupported feature type: ${featureType}`);
@@ -75,49 +75,4 @@ export const updateFeatureField = async ({
   }
 
   return null;
-};
-
-export const updateBuildingFeatureField = async ({
-  osm_id,
-  field,
-  value,
-  tile,
-}: UpdateFeatureFieldParams) => {
-  return updateFeatureField({
-    featureType: "building",
-    osm_id,
-    field,
-    value,
-    tile,
-  });
-};
-
-export const updateRoadFeatureField = async ({
-  osm_id,
-  field,
-  value,
-  tile,
-}: UpdateFeatureFieldParams) => {
-  return updateFeatureField({
-    featureType: "road",
-    osm_id,
-    field,
-    value,
-    tile,
-  });
-};
-
-export const updateCellTowerFeatureField = async ({
-  osm_id,
-  field,
-  value,
-  tile,
-}: UpdateFeatureFieldParams) => {
-  return updateFeatureField({
-    featureType: "cellTower",
-    osm_id,
-    field,
-    value,
-    tile,
-  });
 };

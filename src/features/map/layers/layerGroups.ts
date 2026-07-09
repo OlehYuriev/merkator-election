@@ -1,6 +1,5 @@
 import type { Map } from "maplibre-gl";
 
-import type { LayerVisibility } from "../components/Map/constants/visibleLayers";
 import {
   BUILDINGS_HIGHLIGHT_LAYER_ID,
   BUILDINGS_LAYER_ID,
@@ -17,6 +16,8 @@ import {
 
 import { addCellTowersLayers } from "./addCellTowersLayers";
 import { addSensorsLayers } from "./addSensorLayers";
+
+import type { LayerVisibility } from "@/shared/types";
 
 type LayerGroup = {
   key: keyof LayerVisibility;
