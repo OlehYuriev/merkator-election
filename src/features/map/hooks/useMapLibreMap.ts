@@ -52,7 +52,6 @@ export const useMapLibreMap = ({
     selectedRoadFeatureRef,
     selectedCellTowerFeatureRef,
     selectBuildingFeature,
-    clearSelectedFeature,
   } = useSelectedFeature(mapRef, filtersRef);
 
   const flyToSearchResult = useCallback(
@@ -109,7 +108,6 @@ export const useMapLibreMap = ({
       selectedRoadFeatureRef,
       filtersRef,
       onFeatureClickRef,
-      clearSelectedFeature,
     });
 
     const handleMapMouseMove = (event: MapMouseEvent) => {
@@ -127,7 +125,6 @@ export const useMapLibreMap = ({
       mapRef.current = null;
     };
   }, [
-    clearSelectedFeature,
     mapOptions,
     selectedBuildingOsmIdRef,
     selectedCellTowerFeatureRef,
@@ -160,7 +157,6 @@ export const useMapLibreMap = ({
   return {
     mapContainerRef,
     mapRef,
-    clearSelectedFeature,
     flyToSearchResult,
   };
 };

@@ -1,7 +1,13 @@
 import type { Feature } from "geojson";
 
-export type FeatureType = "road" | "building" | "cellTower" | "sensor";
-// | "administrativeBoundary";
+export type FeatureType =
+  | "road"
+  | "building"
+  | "cellTower"
+  | "sensor"
+  | "district"
+  | "communities"
+  | "region";
 
 export type ApiTile = {
   x: number;

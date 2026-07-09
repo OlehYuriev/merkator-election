@@ -1,10 +1,13 @@
-const HIGHLIGHT_SOURCE_ID = "boundary-highlight-source";
+import { getBoundaryIds } from "../lib";
 
-export function highlightBoundary(
-  map: maplibregl.Map,
-  feature: GeoJSON.Feature,
-) {
-  const source = map.getSource(HIGHLIGHT_SOURCE_ID) as maplibregl.GeoJSONSource;
+import { clearBoundaryHighlight } from "./clearBoundaryHighlight";
 
-  source.setData(feature);
+import { ACTIVE_FILL_COLOR } from "@/shared/constants";
+
+export function highlightBoundary(map: maplibregl.Map, territoryId: number) {
+  clearBoundaryHighlight(map);
+
+  const { fillLayerId } = getBoundaryIds(territoryId);
+
+  map.setPaintProperty(fillLayerId, "fill-color", ACTIVE_FILL_COLOR);
 }

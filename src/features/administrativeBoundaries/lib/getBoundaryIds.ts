@@ -1,7 +1,9 @@
+import { BOUNDARY_FILL, BOUNDARY_LINE, BOUNDARY_SOURCE } from "../constants";
+
 export function getBoundaryIds(territoryId: number) {
   return {
-    sourceId: `oblast-boundary${territoryId}`,
-    fillLayerId: `oblast-boundary-fill${territoryId}`,
-    lineLayerId: `oblast-boundary-line${territoryId}`,
+    sourceId: `${BOUNDARY_SOURCE}${territoryId}`,
+    fillLayerId: `${BOUNDARY_FILL}${territoryId}`,
+    lineLayerId: `${BOUNDARY_LINE}${territoryId}`,
   };
 }

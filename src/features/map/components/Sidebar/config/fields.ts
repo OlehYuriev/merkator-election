@@ -1,5 +1,3 @@
-import type { FeatureType } from "@/shared/types";
-
 export const FEATURE_MAIN_FIELDS = {
   building: [
     "osm_id",
@@ -37,10 +35,12 @@ export const FEATURE_MAIN_FIELDS = {
     "is_working",
   ],
   sensor: ["external_id", "id", "status", "name", "sensor_type", "lux"],
-  administrativeBoundary: ["osm_id", "name"],
+  region: ["osm_id", "name"],
+  district: ["osm_id", "name"],
+  communities: ["osm_id", "name"],
 } as const;
 
-export const EDITABLE_FIELDS_BY_TYPE: Record<FeatureType, string[]> = {
+export const EDITABLE_FIELDS_BY_TYPE = {
   building: [
     "is_water_supply",
     "is_electricity_supply",

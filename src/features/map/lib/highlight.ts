@@ -18,19 +18,20 @@ import {
 } from "./features";
 
 import type { MapFeature } from "@/shared/types/geometry";
+import { clearBoundaryHighlight } from "@/features/administrativeBoundaries";
 
 type highlightProps = HighlightDeps & {
   feature: MapFeature;
 };
 
-const clearHighlights = (map: Map, except?: string) => {
+export const clearHighlights = (map: Map, except?: string) => {
   const layers = [
     BUILDINGS_HIGHLIGHT_LAYER_ID,
     ROADS_HIGHLIGHT_LAYER_ID,
     CELL_TOWERS_HIGHLIGHT_LAYER_ID,
     SENSORS_HIGHLIGHT_LAYER_ID,
   ];
-
+  clearBoundaryHighlight(map);
   for (const layerId of layers) {
     if (layerId === except) continue;
 
@@ -105,6 +106,7 @@ export const highlightRoad = ({
     );
   }
 };
+
 export const highlightSensor = ({
   feature,
   map,

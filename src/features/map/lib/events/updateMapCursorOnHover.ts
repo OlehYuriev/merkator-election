@@ -7,29 +7,15 @@ import {
   getSensorFeatureAtPoint,
 } from "../query";
 
+import { getBoundaryFeature } from "@/features/administrativeBoundaries";
+
 export const updateMapCursorOnHover = (event: MapMouseEvent, map: Map) => {
-  const cellTowerFeature = getCellTowerFeatureAtPoint(map, event.point);
+  const hasInteractiveFeature =
+    getCellTowerFeatureAtPoint(map, event.point) ||
+    getBuildingFeatureAtPoint(map, event.point) ||
+    getSensorFeatureAtPoint(map, event.point) ||
+    getBoundaryFeature(map, event.point) ||
+    getRoadFeatureAtPoint(map, event.point);
 
-  if (cellTowerFeature) {
-    map.getCanvas().style.cursor = "pointer";
-    return;
-  }
-
-  const buildingFeature = getBuildingFeatureAtPoint(map, event.point);
-
-  if (buildingFeature) {
-    map.getCanvas().style.cursor = "pointer";
-    return;
-  }
-
-  const sensorFeature = getSensorFeatureAtPoint(map, event.point);
-
-  if (sensorFeature) {
-    map.getCanvas().style.cursor = "pointer";
-    return;
-  }
-
-  const roadFeature = getRoadFeatureAtPoint(map, event.point);
-
-  map.getCanvas().style.cursor = roadFeature ? "pointer" : "";
+  map.getCanvas().style.cursor = hasInteractiveFeature ? "pointer" : "";
 };

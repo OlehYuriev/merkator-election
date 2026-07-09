@@ -9,6 +9,7 @@ import {
 } from "../query";
 import { getFeatureIdentifier } from "../features";
 import {
+  clearHighlights,
   highlightBuilding,
   highlightCellTower,
   highlightRoad,
@@ -21,6 +22,11 @@ import type {
 import { SENSORS_SOURCE_ID } from "../../config";
 
 import type { SelectedFeature } from "@/shared/types/geometry";
+import {
+  getBoundaryFeature,
+  getBoundaryType,
+  highlightBoundary,
+} from "@/features/administrativeBoundaries";
 
 type Dependencies = HighlightDeps &
   HighlightDepsWithFilter & {
@@ -29,7 +35,6 @@ type Dependencies = HighlightDeps &
     onFeatureClickRef: React.MutableRefObject<
       ((feature: SelectedFeature | null) => void) | null
     >;
-    clearSelectedFeature: () => void;
   };
 
 export function createMapClickHandler(deps: Dependencies) {
@@ -39,7 +44,6 @@ export function createMapClickHandler(deps: Dependencies) {
     selectedBuildingOsmIdRef,
     selectedRoadFeatureRef,
     onFeatureClickRef,
-    clearSelectedFeature,
     filtersRef,
   } = deps;
 
@@ -128,22 +132,22 @@ export function createMapClickHandler(deps: Dependencies) {
 
       return;
     }
-    // const boundaryFeature = map
-    //   .queryRenderedFeatures(event.point)
-    //   .find((feature) => feature.layer.id.startsWith("oblast-boundary-fill-"));
+    const boundaryFeature = getBoundaryFeature(map, event.point);
 
-    // if (boundaryFeature) {
-    //   console.log(boundaryFeature);
-    //   console.log(boundaryFeature.properties);
-    //   onFeatureClickRef.current?.({
-    //     type: "administrativeBoundary",
-    //     id: getFeatureIdentifier(boundaryFeature),
-    //     feature: boundaryFeature,
-    //     tile,
-    //   });
-    //   return;
-    // }
-    clearSelectedFeature();
+    if (boundaryFeature) {
+      clearHighlights(map);
+
+      highlightBoundary(map, boundaryFeature.properties.osm_id);
+      onFeatureClickRef.current?.({
+        type: getBoundaryType(boundaryFeature.properties.admin_level),
+        id: getFeatureIdentifier(boundaryFeature),
+        feature: boundaryFeature,
+        tile,
+      });
+      return;
+    }
+    clearHighlights(map);
+    // clearSelectedFeature();
     onFeatureClickRef.current?.(null);
   };
 }

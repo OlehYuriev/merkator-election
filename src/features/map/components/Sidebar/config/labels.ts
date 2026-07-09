@@ -3,6 +3,9 @@ export const FEATURE_TYPE_TITLES = {
   road: "Дорога",
   cellTower: "Вежа зв'язку",
   sensor: "Освітлювач",
+  region: "Область",
+  district: "Район",
+  communities: "Громада",
 } as const;
 
 export type FeatureTypeTitle = keyof typeof FEATURE_TYPE_TITLES;

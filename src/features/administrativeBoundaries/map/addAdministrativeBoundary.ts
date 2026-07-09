@@ -2,6 +2,7 @@ import type { Feature, MultiPolygon } from "geojson";
 
 import { getAdministrativeBoundary } from "../api";
 import { getBoundaryIds, mercatorToLngLat } from "../lib";
+import { BOUNDARY_DEFAULT_FILL_COLOR, BOUNDARY_LINE_COLOR } from "../constants";
 
 export function convertBoundaryCoordinates(
   coordinates: MultiPolygon["coordinates"],
@@ -45,7 +46,7 @@ export async function addAdministrativeBoundary(
     type: "fill",
     source: sourceId,
     paint: {
-      "fill-color": "#ff0000",
+      "fill-color": BOUNDARY_DEFAULT_FILL_COLOR,
       "fill-opacity": 0.35,
     },
   });
@@ -55,7 +56,7 @@ export async function addAdministrativeBoundary(
     type: "line",
     source: sourceId,
     paint: {
-      "line-color": "#800020",
+      "line-color": BOUNDARY_LINE_COLOR,
       "line-width": 3,
     },
   });

@@ -5,6 +5,7 @@ import Filter from "../Filter/Filter";
 import Search from "../Search/Search";
 import { useMapLibreMap, useMapTiles } from "../../hooks";
 import { DEFAULT_LAYER_VISIBILITY, SENSORS_SOURCE_ID } from "../../config";
+import { clearHighlights } from "../../lib/highlight";
 
 import { DEFAULT_FILTERS } from "./constants/filters";
 import styles from "./MapContainer.module.css";
@@ -28,9 +29,6 @@ const MapContainer = () => {
   const [activeFilterType, setActiveFilterType] =
     useState<LayerType>("buildings");
 
-  useEffect(() => {
-    console.log("Selected feature:", activeFilterType);
-  }, [activeFilterType]);
   const handleFeatureClick = useCallback(
     (selectedItem: SelectedFeature | null) => {
       setSelectedFeature(selectedItem);
@@ -38,12 +36,11 @@ const MapContainer = () => {
     [],
   );
 
-  const { mapRef, mapContainerRef, clearSelectedFeature, flyToSearchResult } =
-    useMapLibreMap({
-      onFeatureClick: handleFeatureClick,
-      filters,
-      layerVisibility,
-    });
+  const { mapRef, mapContainerRef, flyToSearchResult } = useMapLibreMap({
+    onFeatureClick: handleFeatureClick,
+    filters,
+    layerVisibility,
+  });
 
   const {
     refreshBuildingsTiles,
@@ -99,8 +96,15 @@ const MapContainer = () => {
 
   const handleCloseSidebar = useCallback(() => {
     setSelectedFeature(null);
-    clearSelectedFeature();
-  }, [clearSelectedFeature]);
+    // clearSelectedFeature();
+    const map = mapRef.current;
+
+    if (!map) {
+      return;
+    }
+
+    clearHighlights(map);
+  }, [mapRef]);
 
   const handleResetFilters = useCallback(() => {
     setFilters(DEFAULT_FILTERS);
