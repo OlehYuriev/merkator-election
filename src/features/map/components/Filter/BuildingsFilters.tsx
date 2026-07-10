@@ -1,10 +1,10 @@
 import type { ChangeEvent } from "react";
 
-import { YES_NO_OPTIONS } from "./constants/options";
 import styles from "./Filters.module.css";
 
 import type { Buildings } from "@/shared/types/filters";
 import { SelectField } from "@/shared/ui/Select";
+import { YES_NO_OPTIONS } from "@/shared/constants";
 
 const CONDITION_OPTIONS = [
   { value: "", label: "Усі стани" },

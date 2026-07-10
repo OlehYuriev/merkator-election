@@ -1,2 +1,1 @@
 export const ROAD_CLICK_TOLERANCE_PX = 8;
-export const CELL_TOWER_CLICK_TOLERANCE_PX = -8;

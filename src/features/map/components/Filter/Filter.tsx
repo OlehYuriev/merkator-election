@@ -3,7 +3,6 @@ import { useState } from "react";
 import { CommonLayerSettings } from "./CommonLayerSettings";
 import { RoadsFilters } from "./RoadsFilters";
 import { BuildingsFilters } from "./BuildingsFilters";
-import { CellTowersFilters } from "./CellTowersFilters";
 import styles from "./Filters.module.css";
 
 import { Button } from "@/shared/ui/Button";
@@ -14,6 +13,7 @@ import type {
   LayerVisibility,
 } from "@/shared/types";
 import { SensorsFilters } from "@/features/sensors";
+import { CellTowersFilters } from "@/features/CellTowers";
 
 const FILTER_TYPES = [
   { value: "buildings", label: "Будинки" },
@@ -143,10 +143,12 @@ const Filter = ({
           )}
 
           {activeFilterType === "cellTowers" && (
-            <CellTowersFilters
-              values={filters.cellTowers}
-              onChange={(e) => handleChange(e, activeFilterType)}
-            />
+            <div className={styles.filterTypeGroup}>
+              <CellTowersFilters
+                values={filters.cellTowers}
+                onChange={(e) => handleChange(e, activeFilterType)}
+              />
+            </div>
           )}
 
           {activeFilterType === "sensors" && (

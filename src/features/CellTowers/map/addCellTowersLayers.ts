@@ -3,8 +3,9 @@ import type { LayerSpecification, Map } from "maplibre-gl";
 import {
   CELL_TOWERS_HIGHLIGHT_LAYER_ID,
   CELL_TOWERS_ICON_LAYER_ID,
-} from "../config";
-import { loadCellTowerIcons } from "../lib";
+} from "../constants";
+
+import { loadCellTowerIcons } from "./loadCellTowerIcons";
 
 import { EMPTY_HIGHLIGHT_FILTER } from "@/shared/constants";
 

@@ -1,11 +1,9 @@
 import type { ChangeEvent } from "react";
 
-import styles from "./Filters.module.css";
-import { YES_NO_OPTIONS } from "./constants/options";
-
 import type { CellTowers } from "@/shared/types";
 import { SelectField } from "@/shared/ui/Select";
 import { Input } from "@/shared/ui/input";
+import { YES_NO_OPTIONS } from "@/shared/constants";
 
 const TOWER_SUPPLY_OPTIONS = [
   { value: "", label: "Усі типи" },
@@ -21,7 +19,7 @@ type Props = {
 
 export function CellTowersFilters({ values, onChange }: Props) {
   return (
-    <div className={styles.filterTypeGroup}>
+    <>
       <SelectField
         label="UPS"
         name="ups"
@@ -73,6 +71,6 @@ export function CellTowersFilters({ values, onChange }: Props) {
         options={YES_NO_OPTIONS}
         onChange={onChange}
       />
-    </div>
+    </>
   );
 }

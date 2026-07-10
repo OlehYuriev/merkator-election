@@ -14,6 +14,7 @@ import type { SelectedFeature } from "@/shared/types/geometry";
 import type { SearchMapObject } from "@/shared/types/map";
 import type { LayerType } from "@/shared/types";
 import { isSensorFeature, refreshSensorsTiles } from "@/features/sensors";
+import { refreshCellTowersTiles } from "@/features/CellTowers";
 
 const MapContainer = () => {
   const [selectedFeature, setSelectedFeature] =
@@ -43,8 +44,7 @@ const MapContainer = () => {
     layerVisibility,
   });
 
-  const { refreshBuildingsTiles, refreshRoadsTiles, refreshCellTowersTiles } =
-    useMapTiles(mapRef);
+  const { refreshBuildingsTiles, refreshRoadsTiles } = useMapTiles(mapRef);
 
   const handleFeatureUpdate = useCallback(
     ({ field, value }: { field: string; value: string | number | boolean }) => {
@@ -71,7 +71,7 @@ const MapContainer = () => {
       }
 
       if (selectedFeature?.type === "cellTower") {
-        refreshCellTowersTiles();
+        refreshCellTowersTiles(mapRef.current);
         return;
       }
 
@@ -82,13 +82,7 @@ const MapContainer = () => {
 
       refreshBuildingsTiles();
     },
-    [
-      mapRef,
-      refreshBuildingsTiles,
-      refreshCellTowersTiles,
-      refreshRoadsTiles,
-      selectedFeature?.type,
-    ],
+    [mapRef, refreshBuildingsTiles, refreshRoadsTiles, selectedFeature?.type],
   );
 
   const handleCloseSidebar = useCallback(() => {

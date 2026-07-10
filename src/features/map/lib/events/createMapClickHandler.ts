@@ -1,16 +1,11 @@
 import type { MapMouseEvent, Map } from "maplibre-gl";
 
 import { focusFeature, lngLatToTile } from "../geo";
-import {
-  getBuildingFeatureAtPoint,
-  getCellTowerFeatureAtPoint,
-  getRoadFeatureAtPoint,
-} from "../query";
+import { getBuildingFeatureAtPoint, getRoadFeatureAtPoint } from "../query";
 import { getFeatureIdentifier } from "../features";
 import {
   clearHighlights,
   highlightBuilding,
-  highlightCellTower,
   highlightRoad,
 } from "../highlight";
 import type {
@@ -29,6 +24,8 @@ import {
   highlightSensor,
   SENSORS_SOURCE_ID,
 } from "@/features/sensors";
+import { getCellTowerFeatureAtPoint } from "@/features/CellTowers";
+import { highlightCellTower } from "@/features/CellTowers/map/highlightCellTower";
 
 type Dependencies = HighlightDeps &
   HighlightDepsWithFilter & {
@@ -51,15 +48,17 @@ export function createMapClickHandler(deps: Dependencies) {
 
   return (event: MapMouseEvent) => {
     const tile = lngLatToTile(event.lngLat, map.getZoom());
+
     const cellTowerFeature = getCellTowerFeatureAtPoint(map, event.point);
 
     if (cellTowerFeature) {
+      // selectedCellTowerFeatureRef.current = feature ?? null;
+      // selectedBuildingOsmIdRef.current = null;
+      // selectedRoadFeatureRef.current = null;
+      clearHighlights(map);
       highlightCellTower({
         feature: cellTowerFeature,
         map,
-        selectedCellTowerFeatureRef,
-        selectedBuildingOsmIdRef,
-        selectedRoadFeatureRef,
       });
       focusFeature(map, cellTowerFeature);
       onFeatureClickRef.current?.({

@@ -7,9 +7,7 @@ export const ROADS_LAYER_ID = "roads";
 export const ROADS_CASING_LAYER_ID = "roads-casing";
 export const ROADS_HIGHLIGHT_LAYER_ID = "roads-highlight";
 
-export const CELL_TOWERS_LAYER_ID = "cell-towers";
 export const CELL_TOWERS_HIGHLIGHT_LAYER_ID = "cell-towers-highlight";
-export const CELL_TOWERS_ICON_LAYER_ID = "cell-towers-icon";
 
 export const DEFAULT_LAYER_VISIBILITY: LayerVisibility = {
   buildings: true,

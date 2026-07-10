@@ -1,13 +1,10 @@
 import type { MapMouseEvent, Map } from "maplibre-gl";
 
-import {
-  getBuildingFeatureAtPoint,
-  getCellTowerFeatureAtPoint,
-  getRoadFeatureAtPoint,
-} from "../query";
+import { getBuildingFeatureAtPoint, getRoadFeatureAtPoint } from "../query";
 
 import { getBoundaryFeature } from "@/features/administrativeBoundaries";
 import { getSensorFeatureAtPoint } from "@/features/sensors";
+import { getCellTowerFeatureAtPoint } from "@/features/CellTowers";
 
 export const updateMapCursorOnHover = (event: MapMouseEvent, map: Map) => {
   const hasInteractiveFeature =
