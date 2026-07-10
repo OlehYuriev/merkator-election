@@ -1,5 +1,4 @@
-import { MAP_SERVER_URL } from "./constants";
-
+import { MAP_SERVER_URL } from "@/shared/constants";
 import type { MapLibreInitOptions } from "@/shared/types/map";
 
 export const DEFAULT_MAP_OPTIONS: MapLibreInitOptions = {

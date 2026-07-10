@@ -4,7 +4,7 @@ import maplibregl from "maplibre-gl";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import { DEFAULT_MAP_OPTIONS } from "../config";
-import { applyLayerGroup, flyToAndFindFeature, lngLatToTile } from "../lib";
+import { flyToAndFindFeature, lngLatToTile } from "../lib";
 import { createMapClickHandler, updateMapCursorOnHover } from "../lib/events";
 import { LAYER_GROUPS } from "../layers";
 
@@ -16,6 +16,7 @@ import type { Filters } from "@/shared/types/filters";
 import type { MapLibreInitOptions, SearchMapObject } from "@/shared/types/map";
 import { useAdministrativeBoundaries } from "@/features/administrativeBoundaries";
 import type { LayerVisibility } from "@/shared/types";
+import { applyLayerGroup } from "@/shared/utils";
 
 type UseMapLibreMapProps = {
   onFeatureClick?: (feature: SelectedFeature | null) => void;

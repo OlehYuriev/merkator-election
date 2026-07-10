@@ -4,7 +4,7 @@ import Sidebar from "../Sidebar/Sidebar";
 import Filter from "../Filter/Filter";
 import Search from "../Search/Search";
 import { useMapLibreMap, useMapTiles } from "../../hooks";
-import { DEFAULT_LAYER_VISIBILITY, SENSORS_SOURCE_ID } from "../../config";
+import { DEFAULT_LAYER_VISIBILITY } from "../../config";
 import { clearHighlights } from "../../lib/highlight";
 
 import { DEFAULT_FILTERS } from "./constants/filters";
@@ -13,6 +13,7 @@ import styles from "./MapContainer.module.css";
 import type { SelectedFeature } from "@/shared/types/geometry";
 import type { SearchMapObject } from "@/shared/types/map";
 import type { LayerType } from "@/shared/types";
+import { isSensorFeature, refreshSensorsTiles } from "@/features/sensors";
 
 const MapContainer = () => {
   const [selectedFeature, setSelectedFeature] =
@@ -42,12 +43,8 @@ const MapContainer = () => {
     layerVisibility,
   });
 
-  const {
-    refreshBuildingsTiles,
-    refreshRoadsTiles,
-    refreshCellTowersTiles,
-    refreshSensorsTiles,
-  } = useMapTiles(mapRef);
+  const { refreshBuildingsTiles, refreshRoadsTiles, refreshCellTowersTiles } =
+    useMapTiles(mapRef);
 
   const handleFeatureUpdate = useCallback(
     ({ field, value }: { field: string; value: string | number | boolean }) => {
@@ -78,18 +75,18 @@ const MapContainer = () => {
         return;
       }
 
-      if (selectedFeature?.type === SENSORS_SOURCE_ID) {
-        refreshSensorsTiles();
+      if (isSensorFeature(selectedFeature?.type)) {
+        refreshSensorsTiles(mapRef.current);
         return;
       }
 
       refreshBuildingsTiles();
     },
     [
+      mapRef,
       refreshBuildingsTiles,
       refreshCellTowersTiles,
       refreshRoadsTiles,
-      refreshSensorsTiles,
       selectedFeature?.type,
     ],
   );

@@ -19,10 +19,6 @@
       "type": "vector",
       "url": "http://100.96.69.118:3000/cell_towers_view"
     },
-    "sensor": {
-      "type": "vector",
-      "url": "http://100.96.69.118:3000/sensors_v"
-    },
     "terrain": {
       "type": "raster-dem",
       "tiles": [

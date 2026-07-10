@@ -5,7 +5,6 @@ import {
   getBuildingFeatureAtPoint,
   getCellTowerFeatureAtPoint,
   getRoadFeatureAtPoint,
-  getSensorFeatureAtPoint,
 } from "../query";
 import { getFeatureIdentifier } from "../features";
 import {
@@ -13,13 +12,11 @@ import {
   highlightBuilding,
   highlightCellTower,
   highlightRoad,
-  highlightSensor,
 } from "../highlight";
 import type {
   HighlightDeps,
   HighlightDepsWithFilter,
 } from "../../types/HighlightDeps";
-import { SENSORS_SOURCE_ID } from "../../config";
 
 import type { SelectedFeature } from "@/shared/types/geometry";
 import {
@@ -27,6 +24,11 @@ import {
   getBoundaryType,
   highlightBoundary,
 } from "@/features/administrativeBoundaries";
+import {
+  getSensorFeatureAtPoint,
+  highlightSensor,
+  SENSORS_SOURCE_ID,
+} from "@/features/sensors";
 
 type Dependencies = HighlightDeps &
   HighlightDepsWithFilter & {
@@ -71,12 +73,13 @@ export function createMapClickHandler(deps: Dependencies) {
     }
     const sensorFeature = getSensorFeatureAtPoint(map, event.point);
     if (sensorFeature) {
+      // electedRoadFeatureRef.current = null;
+      // selectedBuildingOsmIdRef.current = null;
+      // selectedCellTowerFeatureRef.current = null;
+      clearHighlights(map);
       highlightSensor({
         feature: sensorFeature,
         map,
-        selectedCellTowerFeatureRef,
-        selectedBuildingOsmIdRef,
-        selectedRoadFeatureRef,
       });
       focusFeature(map, sensorFeature);
       onFeatureClickRef.current?.({

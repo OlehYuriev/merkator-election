@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 
 import { updateFeatureField } from "../api/featuresApi";
-import type { UpdateFeatureFieldParams } from "../types";
+import type { UpdateFeatureFieldParams } from "../../../../../shared/types";
 
 export const useUpdateFeatureField = () => {
   const [isUpdating, setIsUpdating] = useState(false);

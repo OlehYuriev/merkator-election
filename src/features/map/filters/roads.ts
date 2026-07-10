@@ -1,12 +1,11 @@
 import type { FilterSpecification } from "maplibre-gl";
 
+import type { Roads } from "@/shared/types/filters";
 import {
   addDateCondition,
   addEqualsCondition,
   addStringBooleanCondition,
-} from "./helpers";
-
-import type { Roads } from "@/shared/types/filters";
+} from "@/shared/map/filters";
 
 export const createRoadsFilter = (
   filters: Roads,

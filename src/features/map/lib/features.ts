@@ -1,11 +1,11 @@
 import type { ExpressionSpecification, FilterSpecification } from "maplibre-gl";
 import type { Feature } from "geojson";
 
-import { EMPTY_HIGHLIGHT_FILTER } from "../config";
 import { createBuildingsFilter } from "../filters";
 
 import type { Buildings } from "@/shared/types/filters";
 import type { MapFeature } from "@/shared/types/geometry";
+import { EMPTY_HIGHLIGHT_FILTER } from "@/shared/constants";
 
 export const createBuildingHighlightFilter = (
   osmId: string | null | undefined,

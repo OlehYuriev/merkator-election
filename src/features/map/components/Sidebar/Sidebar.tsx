@@ -10,7 +10,7 @@ import { useEditField } from "./hooks/useEditField";
 import { ErrorMessage } from "@/shared/ui/ErrorMessage";
 import { Drawer } from "@/shared/ui/Drawer";
 import type { FeatureType, MapFeature, Tile } from "@/shared/types/geometry";
-import { useUpdateFeatureField } from "@/shared/hooks/useUpdateFeatureField";
+import { useUpdateFeatureField } from "@/features/map/components/Sidebar/hooks/useUpdateFeatureField";
 
 type SidebarProps = {
   feature: MapFeature | null;

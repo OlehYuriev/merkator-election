@@ -1,8 +1,10 @@
 import type { FilterSpecification } from "maplibre-gl";
 
-import { addEqualsCondition, addStringBooleanCondition } from "./helpers";
-
 import type { Buildings } from "@/shared/types/filters";
+import {
+  addEqualsCondition,
+  addStringBooleanCondition,
+} from "@/shared/map/filters";
 
 export const createBuildingsFilter = (
   filters: Buildings,

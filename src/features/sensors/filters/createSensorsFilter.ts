@@ -3,9 +3,8 @@ import type {
   FilterSpecification,
 } from "maplibre-gl";
 
-import { addStringBooleanCondition } from "./helpers";
-
 import type { Sensors } from "@/shared/types/filters";
+import { addStringBooleanCondition } from "@/shared/map/filters";
 
 export const createSensorsFilter = (
   filters: Sensors,

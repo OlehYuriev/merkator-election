@@ -1,38 +1,17 @@
 import type { ExpressionSpecification, Map } from "maplibre-gl";
 
 import {
-  MAP_SERVER_URL,
   SENSORS_CORE_LAYER_ID,
   SENSORS_HIGHLIGHT_LAYER_ID,
   SENSORS_SOURCE_ID,
-} from "../config";
-import { loadCustomIconManual } from "../services";
-import { waitForStyleLoaded } from "../lib/waitForStyleLoaded";
+  STREET_LIGHT_BLUE,
+  STREET_LIGHT_GREEN,
+  STREET_LIGHT_READ,
+  STREET_LIGHT_YELLOW,
+} from "../constants";
 
-const STREET_LIGHT_BLUE = "street-light_blue";
-const STREET_LIGHT_READ = "street-light_read";
-const STREET_LIGHT_YELLOW = "street-light_yellow";
-const STREET_LIGHT_GREEN = "street-light_green";
+import { loadSensorIcons } from "./loadSensorIcons";
 
-export async function loadSensorIcons(map: Map) {
-  if (!map) return;
-  await waitForStyleLoaded(map);
-
-  const [active, inactive, highlight, broken] = await Promise.all([
-    loadCustomIconManual(`${MAP_SERVER_URL}street-light_green.svg`),
-    loadCustomIconManual(`${MAP_SERVER_URL}street-light_blue.svg`),
-    loadCustomIconManual(`${MAP_SERVER_URL}street-light_yellow.svg`),
-    loadCustomIconManual(`${MAP_SERVER_URL}street-light_read.svg`),
-  ]);
-
-  if (!map.hasImage(STREET_LIGHT_GREEN))
-    map.addImage(STREET_LIGHT_GREEN, active);
-  if (!map.hasImage(STREET_LIGHT_BLUE))
-    map.addImage(STREET_LIGHT_BLUE, inactive);
-  if (!map.hasImage(STREET_LIGHT_YELLOW))
-    map.addImage(STREET_LIGHT_YELLOW, highlight);
-  if (!map.hasImage(STREET_LIGHT_READ)) map.addImage(STREET_LIGHT_READ, broken);
-}
 type SensorLayoutConfig = {
   minZoom: number;
   source: string;
@@ -92,6 +71,13 @@ const configSensors: SensorLayoutConfig = {
 };
 
 export async function addSensorsLayers(map: Map, visible: boolean) {
+  if (!map.getSource(SENSORS_SOURCE_ID)) {
+    map.addSource(SENSORS_SOURCE_ID, {
+      type: "vector",
+      url: "http://100.96.69.118:3000/sensors_v",
+    });
+  }
+
   await loadSensorIcons(map);
   if (!map.getLayer(SENSORS_CORE_LAYER_ID)) {
     map.addLayer({

@@ -1,12 +1,11 @@
 import type { FilterSpecification } from "maplibre-gl";
 
+import type { CellTowers } from "@/shared/types/filters";
 import {
   addEqualsCondition,
   addNumberCondition,
   addStringBooleanCondition,
-} from "./helpers";
-
-import type { CellTowers } from "@/shared/types/filters";
+} from "@/shared/map/filters";
 
 export const createCellTowersFilter = (
   filters: CellTowers,

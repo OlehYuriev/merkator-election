@@ -5,12 +5,12 @@ import { createBuildingHighlightFilter } from "../lib";
 import {
   BUILDINGS_HIGHLIGHT_LAYER_ID,
   CELL_TOWERS_HIGHLIGHT_LAYER_ID,
-  EMPTY_HIGHLIGHT_FILTER,
   ROADS_HIGHLIGHT_LAYER_ID,
 } from "../config";
 
 import type { MapFeature } from "@/shared/types/geometry";
 import type { Filters } from "@/shared/types/filters";
+import { EMPTY_HIGHLIGHT_FILTER } from "@/shared/constants";
 
 export const useSelectedFeature = (
   mapRef: React.RefObject<Map | null>,

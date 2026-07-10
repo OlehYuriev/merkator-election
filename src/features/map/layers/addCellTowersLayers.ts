@@ -3,9 +3,10 @@ import type { LayerSpecification, Map } from "maplibre-gl";
 import {
   CELL_TOWERS_HIGHLIGHT_LAYER_ID,
   CELL_TOWERS_ICON_LAYER_ID,
-  EMPTY_HIGHLIGHT_FILTER,
 } from "../config";
 import { loadCellTowerIcons } from "../lib";
+
+import { EMPTY_HIGHLIGHT_FILTER } from "@/shared/constants";
 
 const cellTowerLayout: LayerSpecification["layout"] = {
   "icon-size": [

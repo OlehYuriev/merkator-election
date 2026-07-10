@@ -17,6 +17,7 @@ export function applyLayerGroup(map: Map, config: LayerGroupConfig) {
     map.setLayoutProperty(id, "visibility", visibility);
   }
 }
+
 export const setLayerFilter = (
   map: Map,
   layerId: string,

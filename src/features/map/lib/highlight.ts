@@ -3,9 +3,7 @@ import type { Map } from "maplibre-gl";
 import {
   BUILDINGS_HIGHLIGHT_LAYER_ID,
   CELL_TOWERS_HIGHLIGHT_LAYER_ID,
-  EMPTY_HIGHLIGHT_FILTER,
   ROADS_HIGHLIGHT_LAYER_ID,
-  SENSORS_HIGHLIGHT_LAYER_ID,
 } from "../config";
 import type {
   HighlightDeps,
@@ -19,6 +17,8 @@ import {
 
 import type { MapFeature } from "@/shared/types/geometry";
 import { clearBoundaryHighlight } from "@/features/administrativeBoundaries";
+import { clearSensorHighlight } from "@/features/sensors";
+import { EMPTY_HIGHLIGHT_FILTER } from "@/shared/constants";
 
 type highlightProps = HighlightDeps & {
   feature: MapFeature;
@@ -29,8 +29,8 @@ export const clearHighlights = (map: Map, except?: string) => {
     BUILDINGS_HIGHLIGHT_LAYER_ID,
     ROADS_HIGHLIGHT_LAYER_ID,
     CELL_TOWERS_HIGHLIGHT_LAYER_ID,
-    SENSORS_HIGHLIGHT_LAYER_ID,
   ];
+  clearSensorHighlight(map);
   clearBoundaryHighlight(map);
   for (const layerId of layers) {
     if (layerId === except) continue;
@@ -104,27 +104,5 @@ export const highlightRoad = ({
       ROADS_HIGHLIGHT_LAYER_ID,
       createFeatureHighlightFilter(feature),
     );
-  }
-};
-
-export const highlightSensor = ({
-  feature,
-  map,
-  selectedCellTowerFeatureRef,
-  selectedBuildingOsmIdRef,
-  selectedRoadFeatureRef,
-}: highlightProps) => {
-  selectedRoadFeatureRef.current = null;
-  selectedBuildingOsmIdRef.current = null;
-  selectedCellTowerFeatureRef.current = null;
-
-  clearHighlights(map, SENSORS_HIGHLIGHT_LAYER_ID);
-
-  if (map.getLayer(SENSORS_HIGHLIGHT_LAYER_ID)) {
-    map.setFilter(SENSORS_HIGHLIGHT_LAYER_ID, [
-      "==",
-      ["get", "id"],
-      feature?.properties?.id,
-    ]);
   }
 };

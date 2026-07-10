@@ -1,9 +1,8 @@
 import type { Map } from "maplibre-gl";
 
-import { MAP_SERVER_URL } from "../config";
-import { loadCustomIconManual } from "../services";
-
-import { waitForStyleLoaded } from "./waitForStyleLoaded";
+import { waitForStyleLoaded } from "@/shared/utils/waitForStyleLoaded";
+import { loadCustomIconManual } from "@/shared/services";
+import { MAP_SERVER_URL } from "@/shared/constants";
 
 export async function loadCellTowerIcons(map: Map) {
   await waitForStyleLoaded(map);

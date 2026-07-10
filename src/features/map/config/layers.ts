@@ -11,9 +11,6 @@ export const CELL_TOWERS_LAYER_ID = "cell-towers";
 export const CELL_TOWERS_HIGHLIGHT_LAYER_ID = "cell-towers-highlight";
 export const CELL_TOWERS_ICON_LAYER_ID = "cell-towers-icon";
 
-export const SENSORS_CORE_LAYER_ID = "sensors-core";
-export const SENSORS_HIGHLIGHT_LAYER_ID = "sensors-highlight";
-
 export const DEFAULT_LAYER_VISIBILITY: LayerVisibility = {
   buildings: true,
   roads: true,
