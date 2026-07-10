@@ -1,3 +1,3 @@
-export * from "./hooks";
-export * from "./map";
-export * from "./lib";
+export { useAdministrativeBoundaries } from "./hooks";
+export { clearBoundaryHighlight, highlightBoundary } from "./map";
+export { getBoundaryFeature, getBoundaryType } from "./lib";

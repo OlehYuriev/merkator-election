@@ -1,7 +1,5 @@
 import { type ChangeEvent } from "react";
 
-import styles from "./Filters.module.css";
-
 import type { Sensors } from "@/shared/types/filters";
 import { SelectField } from "@/shared/ui/Select";
 
@@ -18,14 +16,12 @@ type Props = {
 };
 export function SensorsFilters({ values, onChange }: Props) {
   return (
-    <div className={styles.filterTypeGroup}>
-      <SelectField
-        label="Освітлення"
-        name="status"
-        value={values.status}
-        options={STREET_LAMP_OPTIONS}
-        onChange={onChange}
-      />
-    </div>
+    <SelectField
+      label="Освітлення"
+      name="status"
+      value={values.status}
+      options={STREET_LAMP_OPTIONS}
+      onChange={onChange}
+    />
   );
 }

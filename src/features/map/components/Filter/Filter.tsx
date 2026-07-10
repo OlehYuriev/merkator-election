@@ -5,7 +5,6 @@ import { RoadsFilters } from "./RoadsFilters";
 import { BuildingsFilters } from "./BuildingsFilters";
 import { CellTowersFilters } from "./CellTowersFilters";
 import styles from "./Filters.module.css";
-import { SensorsFilters } from "./SensorFilter";
 
 import { Button } from "@/shared/ui/Button";
 import type {
@@ -14,6 +13,7 @@ import type {
   LayerType,
   LayerVisibility,
 } from "@/shared/types";
+import { SensorsFilters } from "@/features/sensors";
 
 const FILTER_TYPES = [
   { value: "buildings", label: "Будинки" },
@@ -150,10 +150,12 @@ const Filter = ({
           )}
 
           {activeFilterType === "sensors" && (
-            <SensorsFilters
-              values={filters.sensors}
-              onChange={(e) => handleChange(e, activeFilterType)}
-            />
+            <div className={styles.filterTypeGroup}>
+              <SensorsFilters
+                values={filters.sensors}
+                onChange={(e) => handleChange(e, activeFilterType)}
+              />
+            </div>
           )}
 
           <Button onClick={onReset} style={{ width: "100%" }}>
