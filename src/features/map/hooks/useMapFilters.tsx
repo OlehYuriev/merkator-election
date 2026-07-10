@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { Map } from "maplibre-gl";
 
-import { applyLayerFilters } from "../layers/applyFilters";
+import { applyLayerFilters } from "../layers";
 
 import type { Filters } from "@/shared/types/filters";
 
